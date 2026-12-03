@@ -1,5 +1,7 @@
 # NOWPayments support integration
 
+> Documentation baseline: see [Support payments](Wiki/Support-Payments.md), [Configuration](Wiki/Configuration.md), and [Security](Wiki/Security.md) for the source-reviewed website reference. This document retains historical implementation and operational verification notes. Database application dates, provider quotas, earlier test measurements, and live account configuration were not independently reverified during the documentation initiative. Migration file approval comments and application records must be reconciled with each target database before any operation.
+
 The Crypto Support frontend calls the payment endpoint through
 Identity → Amount → Currency → Payment. It reuses fiat form styles, identity
 validation/moderation, and preset/custom USD inputs with $1–$1,000 bounds. Public

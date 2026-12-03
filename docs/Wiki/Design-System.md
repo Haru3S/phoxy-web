@@ -1,0 +1,39 @@
+# Design system
+
+The site uses a monochrome base, large typography, thin rules, procedural text/canvas visuals, and sound feedback. There is one global palette and no user-selectable theme or theme persistence.
+
+## Styles and typography
+
+`src/styles/global.css` imports Tailwind v4 with `@import "tailwindcss"` and defines shared variables:
+
+| Token | Baseline value or purpose |
+| --- | --- |
+| `--color-bg` | `#000` |
+| `--color-fg`, `--color-border` | `#fff` |
+| `--color-hover` | White at 8% opacity |
+| `--load-enter-distance` | `12px` |
+| `--load-enter-duration` | `320ms` |
+| `--visual-enter-delay` | `260ms` |
+| `--visual-enter-duration` | `360ms` |
+
+The layout loads Inter Variable for body text, Space Grotesk Variable for headings, and Adwaita Mono at weights 400/700 for technical labels. Regular Phosphor icons use `ph ph-*` classes. Fonts and icon assets are installed dependencies rather than remote font services.
+
+CSS is split between imported global/page/feature styles and scoped `<style>` blocks. Large headings use `clamp()`, tight tracking, and `.lens-text` treatments. Components may define local colors; procedural renderers have their own palettes. Responsive rules are feature-specific, commonly using a 700px breakpoint. Avoid treating that value as a universal layout abstraction.
+
+## Motion and progressive behavior
+
+The layout adds `.js` before paint, then `.page-ready` after load and two animation frames. `.load-enter` and `.visual-enter` regions participate in separate entrance timings. Without JavaScript, the shared entrance classes do not hide content; payment forms and panel navigation still require JavaScript.
+
+Reduced-motion handling appears in styles and individual controllers. Work reel inertia stops, gallery transitions are suppressed, and several visuals render reduced/static behavior. Codec dialogue still rotates every six seconds, with the fade removed. There has been no comprehensive reduced-motion or accessibility certification. The animated About GIF is a separate asset and is not stopped by these controller branches.
+
+## Shared audio
+
+`src/scripts/uiSounds.ts`, imported by the layout, delegates events for links, buttons, custom button roles, and native radio/checkbox choices and labels. It maintains independent rollover, release, and deny players using assets in `public/audio/ui/`.
+
+Rollover volume is 0.2; release/deny use 0.25. Label forwarding is deduplicated. Release eligibility is checked in capture before local handlers disable controls. Repeat activation of the same control coalesces while its cue plays; a different control may replace that cue. Touch hover, `.scout-button`, and `data-ui-sound="off"` are excluded as applicable. Scout, contact, fiat, and 404 controllers also own specific audio.
+
+Playback can be blocked by browser policies. There is no global mute preference in the baseline. Audio tests cover event behavior; historical loudness measurements are retained separately and were not repeated during documentation work.
+
+Sources: [global CSS](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/styles/global.css), [layout](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/layouts/Layout.astro), [UI sound controller](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/scripts/uiSounds.ts), [historical audio notes](https://github.com/Haru3S/phoxy-web/blob/a9822a1/docs/ui-audio.md).
+
+Related: [Components](Components), [Testing and validation](Testing-and-Validation).

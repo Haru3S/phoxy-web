@@ -1,5 +1,7 @@
 # Support UI audio verification
 
+> Documentation baseline: see [Design system](Wiki/Design-System.md) and [Testing and validation](Wiki/Testing-and-Validation.md) for current behavior and commands. The measurements and browser observations below are historical verification records, not results reproduced by the documentation initiative.
+
 The shared document-delegated `src/scripts/uiSounds.ts` now recognizes native
 radio/checkbox controls and their labels, alongside the existing links, buttons,
 and custom buttons. Label contents and the associated input resolve to one hover

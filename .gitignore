@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # Agent-based files
 Microsoft/
+
+# Local completion reports
+/docs/reports/

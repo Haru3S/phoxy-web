@@ -35,4 +35,10 @@
 
 **phoxy-web** is my personal/portfolio website, built to showcase my projects, artwork, and other things I've worked on. It is built with [Astro](https://astro.build/).
 
-This website was built so I could have full control over how it looked, how it felt to use, and have a one-stop shop for people to donate to me without using a third party.
+This website gives me control over its appearance and experience, with support options using Stripe, NOWPayments, and Steam trade offers.
+
+## Documentation
+
+The [website documentation](docs/Wiki/Home.md) covers the current architecture, features, APIs, configuration, security limitations, and development workflows. The pages in `docs/Wiki/` are staged for GitHub Wiki publication and use Wiki page links. See [Wiki maintenance](docs/Wiki/Wiki-Maintenance.md) for navigation, validation, and transfer instructions.
+
+Use Node.js 22.12.0 or newer and install the locked dependencies with `npm ci`. Run `npm run check`, `npm run build`, and the isolated tests described in [Testing and validation](docs/Wiki/Testing-and-Validation.md). On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
