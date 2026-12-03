@@ -37,7 +37,7 @@
 
 This website gives me control over its appearance and experience, with support options using Stripe, NOWPayments, and Steam trade offers.
 
-## Documentation
+## 📖 Documentation
 
 The [website documentation](docs/Wiki/Home.md) covers the current architecture, features, APIs, configuration, security limitations, and development workflows. The pages in `docs/Wiki/` are staged for GitHub Wiki publication and use Wiki page links. See [Wiki maintenance](docs/Wiki/Wiki-Maintenance.md) for navigation, validation, and transfer instructions.
 
