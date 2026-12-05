@@ -23,7 +23,7 @@ flowchart TD
     Transaction --> Ledger
 ```
 
-The `/` entrance and `/fs` placeholder are static Astro pages sharing typography and UI audio through Layout. `/about` retains the portfolio components. Fox Space has no database, authentication, or forum service. See [Index and Fox Space](Index-and-Fox-Space).
+The `/` index and `/fs` placeholder are prerendered Astro pages sharing typography and UI audio through Layout. `/about` retains the portfolio components. Fox Space has no database, authentication, or forum service. See [Pages and routing](Pages-and-Routing).
 
 ## Rendering and frontend
 
@@ -41,6 +41,6 @@ No scheduled reconciliation worker, queue, middleware, authentication service, o
 
 Sources: [Astro configuration](https://github.com/Haru3S/phoxy-web/blob/a9822a1/astro.config.mjs), [layout](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/layouts/Layout.astro), [support page](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/pages/support.astro), [crypto repository](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/lib/support/cryptoPaymentRepository.ts).
 
-## Index atmosphere and shared audio preferences
+## Animation and interaction references
 
-See [Index environment and audio preferences](Index-Atmosphere) for module responsibilities, controls, persistence, rendering lifecycle, resource limits, and asset requirements.
+See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation. See [Design system](Design-System) for audio preferences.

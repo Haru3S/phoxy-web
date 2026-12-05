@@ -34,6 +34,6 @@ Sources: [portfolio](https://github.com/Haru3S/phoxy-web/blob/main/src/pages/abo
 
 Related: [Pages and routing](Pages-and-Routing), [Design system](Design-System), [Data management](Data-Management).
 
-## Index atmosphere and shared audio preferences
+## Animation and interaction references
 
-See [Index environment and audio preferences](Index-Atmosphere) for module responsibilities, controls, persistence, rendering lifecycle, resource limits, and asset requirements.
+See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation. See [Design system](Design-System) for audio preferences.

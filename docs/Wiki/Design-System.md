@@ -50,8 +50,16 @@ Related: [Components](Components), [Testing and validation](Testing-and-Validati
 
 ## Interaction-gated audio
 
-Shared UI audio waits for trusted primary pointer input, keyboard input, or native click; passive hover cannot unlock it. Preloading is permitted without playback. Authored gains remain 0.2 rollover and 0.25 release/deny. One controller per document prevents duplicate binding; synchronous/asynchronous playback failures do not block controls. See [Index environment and audio preferences](Index-Atmosphere) for current settings and ambience requirements.
+Shared UI audio waits for trusted primary pointer input, keyboard input, or native click; passive hover cannot unlock it. Preloading is permitted without playback. Authored gains remain 0.2 rollover and 0.25 release/deny. One controller per document prevents duplicate binding; synchronous/asynchronous playback failures do not block controls.
 
-## Index atmosphere and shared audio preferences
+## Animation and interaction references
 
-See [Index environment and audio preferences](Index-Atmosphere) for module responsibilities, controls, persistence, rendering lifecycle, resource limits, and asset requirements.
+See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation.
+
+## Audio preferences and optional ambience
+
+The audio disclosure provides independent interface and ambience volume, global mute, and reset. Native range inputs preserve keyboard and touch operation. Escape closes the panel and returns focus. Reset restores both volumes to 100% and mute off without changing physics.
+
+Preferences persist under `phoxy.audio.v1`, synchronize across routes and tabs, tolerate unavailable or malformed storage, and update registered players through weak references. At 100%, existing authored gains remain unchanged. Playback still requires trusted interaction; browser playback failures remain nonfatal.
+
+There is **no approved wind asset**. `WIND_ASSET = null` allocates no wind player. Before enabling it, obtain owner approval for the file, redistribution permission, loop boundaries, and authored gain. The provisional wind gain is 0.15 pending listening review. Optional wind playback pauses while hidden and releases media resources on exit. Missing-asset diagnostics belong in development output, not the public settings panel.

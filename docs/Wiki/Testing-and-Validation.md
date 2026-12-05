@@ -67,6 +67,6 @@ Sources: [tests](https://github.com/Haru3S/phoxy-web/tree/a9822a1/tests), [manif
 
 Related: [Getting started](Getting-Started), [Wiki maintenance](Wiki-Maintenance), [Troubleshooting](Troubleshooting).
 
-## Index atmosphere and shared audio preferences
+## Animation and interaction references
 
-See [Index environment and audio preferences](Index-Atmosphere) for module responsibilities, controls, persistence, rendering lifecycle, resource limits, and asset requirements.
+See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation. See [Design system](Design-System) for audio preferences.

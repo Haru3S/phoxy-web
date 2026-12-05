@@ -16,6 +16,7 @@
 - [Pages and routing](Pages-and-Routing)
 - [Components](Components)
 - [Design system](Design-System)
+- [Textmode and character animations](Textmode-Animations)
 - [Features](Features)
 
 **Services and data**
@@ -35,7 +36,3 @@
 - [Troubleshooting](Troubleshooting)
 - [Wiki maintenance](Wiki-Maintenance)
 - [Glossary](Glossary)
-
-- [Index and Fox Space](Index-and-Fox-Space)
-
-- [Index atmosphere](Index-Atmosphere)
