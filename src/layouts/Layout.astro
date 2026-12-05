@@ -7,6 +7,7 @@ import '@fontsource/adwaita-mono/700.css';
 import '@phosphor-icons/web/regular';
 
 import '../styles/global.css';
+import '../styles/pageTransitions.css';
 
 import Analytics from '@vercel/analytics/astro'
 
@@ -53,6 +54,13 @@ const {
     -->
     <script is:inline>
       document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('page-arriving');
+        setTimeout(() => document.documentElement.classList.remove('page-arriving'), 1000);
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('page-arriving'));
+      }, { once: true });
     </script>
   </head>
 
@@ -61,13 +69,15 @@ const {
 
     <script>
       import '../scripts/uiSounds.ts';
+      import '../scripts/pageTransitions.ts';
+      import '../scripts/skeletons.ts';
     </script>
 
     <script is:inline>
       /*
        * PAGE LOAD TRANSITION
        *
-       * Wait for the initial document load, then
+       * Wait for the initial DOM, then
        * allow one paint with the entrance state
        * applied before releasing marked content
        * into its resting position.
@@ -87,11 +97,11 @@ const {
       };
 
 
-      if (document.readyState === 'complete') {
+      if (document.readyState !== 'loading') {
         revealPageContent();
       } else {
         window.addEventListener(
-          'load',
+          'DOMContentLoaded',
           revealPageContent,
           { once: true }
         );

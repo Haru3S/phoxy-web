@@ -11,7 +11,6 @@
 .index-controls { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 1rem; display: flex; gap: 0.5rem; z-index: 3; }
 .index-controls button { width: 44px; height: 44px; border: 0; background: #000; color: #aaa; font-size: 1.5rem; cursor: pointer; }
 .index-controls button[data-physics-toggle][aria-pressed="false"] { color: #888; }
-.index-controls button[data-physics-toggle][aria-pressed="false"]::after { content: ''; display: block; width: 1.4rem; height: 1px; background: currentColor; transform: translate(0.55rem, -0.75rem) rotate(-45deg); }
 .index-controls button[aria-pressed="true"] { color: #fff; }
 .index-controls button:disabled { color: #777; cursor: default; }
 .audio-preferences { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 4.5rem; z-index: 4; width: min(18rem, calc(100vw - 2rem)); max-height: calc(100svh - 6rem); overflow: auto; border: 1px solid #555; padding: 0.75rem 1rem 1rem; background: #000; color: #ddd; font: 500 0.875rem/1.5 'Space Grotesk Variable', sans-serif; }
@@ -21,7 +20,7 @@
 .audio-actions { display: flex; gap: 0.25rem; }
 .audio-actions button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: #000; color: #aaa; border: 1px solid transparent; font-size: 1.125rem; cursor: pointer; }
 .audio-actions button:hover { border-color: #666; color: #fff; }
-.audio-actions button[aria-pressed="true"] { border-color: #aaa; color: #fff; }
+.audio-actions button[aria-pressed="true"] { color: #666; }
 .audio-preferences label { display: flex; justify-content: space-between; gap: 1rem; }
 .audio-preferences output { font: 400 0.75rem/1.75 'Adwaita Mono', monospace; color: #aaa; }
 .audio-preferences input[type="range"] { --volume: 100%; --handle: #aaa; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0 0 0.25rem; padding: 0; background: transparent; cursor: pointer; }

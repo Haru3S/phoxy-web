@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'img'>, 'width' | 'height'> { width: number; height: number; }
+const { width, height, alt = '', ...attributes } = Astro.props;
+---
+<span class="asset-frame" data-skeleton style={`aspect-ratio: ${width} / ${height}`}>
+  <img {...attributes} width={width} height={height} alt={alt} />
+  <span class="asset-unavailable" data-asset-unavailable hidden role="img" aria-label={`Image unavailable${alt ? ': ' + alt : ''}`}>
+    <i class="ph ph-image-broken" aria-hidden="true"></i><span>Image unavailable</span>
+  </span>
+</span>
+<style>
+  .asset-frame { display: block; position: relative; width: 100%; overflow: hidden; }
+  .asset-frame img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; transition: opacity 160ms linear; }
+  .asset-frame[data-asset-state="loading"] img, .asset-frame[data-asset-state="unavailable"] img { opacity: 0; }
+  .asset-frame[data-skeleton-visible]::before { content: ''; position: absolute; inset: 0; background: #141414; animation: asset-pulse 1600ms ease-in-out infinite alternate; }
+  .asset-unavailable { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: #0b0b0b; color: #888; font: 0.75rem/1.5 'Adwaita Mono', monospace; }
+  .asset-frame img[hidden] { display: none; }
+  .asset-unavailable[hidden] { display: none; }
+  @keyframes asset-pulse { to { background: #202020; } }
+  @media (prefers-reduced-motion: reduce) { .asset-frame img { transition: none; } .asset-frame[data-skeleton-visible]::before { animation: none; } }
+</style>

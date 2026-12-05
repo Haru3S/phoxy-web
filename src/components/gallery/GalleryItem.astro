@@ -1,4 +1,7 @@
 ---
+import SkeletonImage from '../ui/SkeletonImage.astro';
+import { imageMetadata } from 'astro/assets/utils';
+import { readFile } from 'node:fs/promises';
 import type { GalleryEntry } from '../../data/gallery';
 
 interface Props {
@@ -8,6 +11,7 @@ interface Props {
 const { item } = Astro.props;
 
 const size = item.size ?? 'square';
+const dimensions = await imageMetadata(await readFile('public' + item.src), item.src);
 
 const formattedDate = new Intl.DateTimeFormat(
   'en-US',
@@ -30,7 +34,9 @@ const showAlt = size !== 'square';
   tabindex="0"
 >
   <div class="gallery-artwork">
-    <img
+    <SkeletonImage
+      width={dimensions.width}
+      height={dimensions.height}
       src={item.src}
       alt={item.alt}
       loading="lazy"

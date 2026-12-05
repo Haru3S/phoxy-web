@@ -1,0 +1,4 @@
+html::after { content: ''; position: fixed; inset: 0; background: #000; z-index: 2147483647; pointer-events: none; opacity: 0; transition: opacity 240ms linear; }
+html.page-arriving::after { opacity: 1; transition: none; }
+html.page-departing::after { opacity: 1; transition-duration: 180ms; }
+@media (prefers-reduced-motion: reduce) { html::after { display: none; transition: none; } }

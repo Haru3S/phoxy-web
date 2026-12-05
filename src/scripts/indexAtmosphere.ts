@@ -51,7 +51,7 @@ export function initIndex() {
     const p = getAudioPreferences(); ui.value = String(p.interface * 100); ambience.value = String(p.ambience * 100);
     muted.setAttribute('aria-pressed', String(p.muted));
     muted.title = p.muted ? 'Unmute all audio' : 'Mute all audio';
-    muted.querySelector('i')!.className = `ph ph-speaker-${p.muted ? 'slash' : 'high'}`;
+    muted.querySelector('i')!.className = 'ph ph-speaker-high';
     for (const control of [ui, ambience]) control.style.setProperty('--volume', `${control.value}%`);
     root.querySelector('[data-interface-output]')!.textContent = `${Math.round(p.interface * 100)}%`;
     root.querySelector('[data-ambience-output]')!.textContent = `${Math.round(p.ambience * 100)}%`;

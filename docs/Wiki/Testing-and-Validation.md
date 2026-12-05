@@ -70,3 +70,5 @@ Related: [Getting started](Getting-Started), [Wiki maintenance](Wiki-Maintenance
 ## Animation and interaction references
 
 See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation. See [Design system](Design-System) for audio preferences.
+
+Run `node --test tests/presentation.test.mjs` for isolated native-navigation eligibility/recovery and asset loading/decode/error/cleanup checks. It also verifies gallery dimension hooks, inactive icon treatment, and index-only audio settings. Browser checks remain necessary for fade smoothness, actual history painting, lazy-image loading, keyboard/touch interaction and output-device audio.

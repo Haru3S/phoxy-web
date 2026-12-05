@@ -47,3 +47,5 @@ Related: [Design system](Design-System), [Features](Features), [Data management]
 ## Animation and interaction references
 
 See [Textmode and character animations](Textmode-Animations) for renderer ownership, lifecycle differences, resource limits, and validation. See [Design system](Design-System) for audio preferences.
+
+`ui/SkeletonImage.astro` accepts native image attributes plus required numeric width/height, preserves the source and lazy/responsive attributes, and supplies a dimensioned wrapper and unavailable state. `GalleryItem.astro` obtains dimensions from local asset metadata; `skeletons.ts` owns the shared browser lifecycle. See [Design system](Design-System).
