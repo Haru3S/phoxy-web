@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/discourse/discourse.git",
+  "revision": "b69b9c02e63f78d44c1598919081d0e6406abf4f",
+  "image": "discourse/discourse_dev@sha256:e99899d4d9ce3d6d3c51ec928f0891867ab63af5ae96ef7e84810896305716b0",
+  "selection": "upstream main development checkpoint, not a production release"
+}

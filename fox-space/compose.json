@@ -1,0 +1,45 @@
+{
+  "name": "fox-space-dev",
+  "services": {
+    "forum": {
+      "image": "discourse/discourse_dev@sha256:e99899d4d9ce3d6d3c51ec928f0891867ab63af5ae96ef7e84810896305716b0",
+      "platform": "linux/amd64",
+      "command": [
+        "/sbin/boot"
+      ],
+      "working_dir": "/src",
+      "ports": [
+        "127.0.0.1:3000:3000",
+        "127.0.0.1:9292:9292",
+        "127.0.0.1:8025:8025"
+      ],
+      "environment": {
+        "RAILS_ENV": "development",
+        "UNICORN_BIND_ALL": "true",
+        "DISCOURSE_HOSTNAME": "localhost",
+        "DISCOURSE_SMTP_ADDRESS": "127.0.0.1",
+        "DISCOURSE_SMTP_PORT": "1025",
+        "DISCOURSE_DB_HOST": "127.0.0.1",
+        "DISCOURSE_DB_NAME": "discourse_development",
+        "DISCOURSE_DB_USERNAME": "discourse",
+        "DISCOURSE_REDIS_HOST": "127.0.0.1",
+        "DISCOURSE_REDIS_PORT": "6379"
+      },
+      "volumes": [
+        "./.local/upstream:/src",
+        "./dev:/fs-dev:ro",
+        "fs-postgres:/shared/postgres_data",
+        "fs-redis:/shared/redis",
+        "fs-gems:/home/discourse/.bundle",
+        "fs-node:/src/node_modules"
+      ],
+      "restart": "no"
+    }
+  },
+  "volumes": {
+    "fs-postgres": {},
+    "fs-redis": {},
+    "fs-gems": {},
+    "fs-node": {}
+  }
+}
