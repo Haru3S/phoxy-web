@@ -31,7 +31,8 @@
         "fs-postgres:/shared/postgres_data",
         "fs-redis:/shared/redis",
         "fs-gems:/home/discourse/.bundle",
-        "fs-node:/src/node_modules"
+        "fs-node:/src/node_modules",
+        "./themes:/fs-themes:ro"
       ],
       "restart": "no"
     }

@@ -7,5 +7,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 after_initialize do
-  Rails.logger.info("[fox-space-foundation] development extension loaded") if Rails.env.development?
+  if Rails.env.development?
+    Rails.logger.info("[fox-space-foundation] development extension loaded")
+  end
 end

@@ -1,5 +1,6 @@
 import importlib.util,json,pathlib,unittest
 from unittest.mock import patch
+import tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('manage',ROOT/'dev/manage.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Foundation(unittest.TestCase):
@@ -14,7 +15,7 @@ class Foundation(unittest.TestCase):
   c=json.loads((ROOT/'compose.json').read_text());self.assertEqual(c['name'],'fox-space-dev');self.assertEqual(len(c['volumes']),4)
   self.assertIn('fs-postgres:/shared/postgres_data',c['services']['forum']['volumes'])
  def test_restrictions_precede_server(self):
-  s=(ROOT/'dev/manage.py').read_text();self.assertIn('restrict.rb && bin/dev',s)
+  s=(ROOT/'dev/manage.py').read_text();self.assertIn('restrict.rb && exec taskset',s)
   policy=(ROOT/'dev/restrict.rb').read_text();self.assertIn('Rails.env.development?',policy);self.assertIn('allow_new_registrations = false',policy);self.assertIn('login_required = true',policy)
  def test_theme_and_plugin_boundaries(self):
   for theme in ['fox-space','fox-space-component']:self.assertIn('component',json.loads((ROOT/'themes'/theme/'about.json').read_text()))
@@ -26,4 +27,17 @@ class Foundation(unittest.TestCase):
  def test_website_credentials_not_inherited(self):
   with patch.dict(m.os.environ,{'PHXFDB_DATABASE_URL':'not-a-real-secret','STRIPE_SECRET_KEY':'fixture'},clear=True),patch.object(m.subprocess,'run') as call:
    m.run(['git','--version']);self.assertNotIn('PHXFDB_DATABASE_URL',call.call_args.kwargs['env']);self.assertNotIn('STRIPE_SECRET_KEY',call.call_args.kwargs['env'])
+ def test_external_workspace_generates_resolved_mounts(self):
+  with tempfile.TemporaryDirectory() as folder:
+   workspace=pathlib.Path(folder)
+   with patch.object(m,'WORKSPACE',workspace),patch.object(m,'UPSTREAM',workspace/'upstream'),patch.object(m.sys,'platform','linux'),patch.dict(m.os.environ,{},clear=True),patch.object(m.subprocess,'check_output',side_effect=['unix:///var/run/docker.sock',m.LOCK['revision']]),patch.object(m,'run'):
+    m.compose('config','--quiet')
+    config=json.loads((workspace/'compose.json').read_text());mounts=config['services']['forum']['volumes']
+    self.assertEqual(mounts[0],str(workspace/'upstream')+':/src');self.assertTrue(any(v.endswith(':/fs-themes:ro') for v in mounts))
+ def test_existing_plugin_edits_are_not_overwritten(self):
+  with tempfile.TemporaryDirectory() as folder:
+   upstream=pathlib.Path(folder);plugin=upstream/'plugins/fox-space-foundation';plugin.mkdir(parents=True);(plugin/'plugin.rb').write_text('owner edit')
+   with patch.object(m,'UPSTREAM',upstream),patch.object(m.subprocess,'check_output',return_value=m.LOCK['revision']),patch.object(m,'run'):
+    with self.assertRaises(SystemExit):m.checkout()
+   self.assertEqual((plugin/'plugin.rb').read_text(),'owner edit')
 if __name__=='__main__':unittest.main()
