@@ -1,6 +1,6 @@
 # phoxy-web documentation
 
-phoxy-web is Phoxy Fox's personal website and portfolio. The original audit baseline was reviewed on December 3, 2026, at application commit [`a9822a114e1888ab215a0fc86f8898ad3be59fe2`](https://github.com/Haru3S/phoxy-web/commit/a9822a114e1888ab215a0fc86f8898ad3be59fe2). Older source links retain that baseline revision. The December 5 structural cycle is documented in [Index and Fox Space](Index-and-Fox-Space), using current source references; development version `0.1.0-dev.1` remains open for owner acceptance.
+phoxy-web is Phoxy Fox's personal website and portfolio. The original audit baseline was reviewed on December 3, 2026, at application commit [`a9822a114e1888ab215a0fc86f8898ad3be59fe2`](https://github.com/Haru3S/phoxy-web/commit/a9822a114e1888ab215a0fc86f8898ad3be59fe2). Older source links retain that baseline revision. The December 5 structural cycle is documented in [Index and Fox Space](Index-and-Fox-Space), using current source references; development version `1.1.0` remains open for owner acceptance.
 
 ## Start here
 

@@ -18,7 +18,7 @@ Astro maps files under `src/pages/` to routes. The baseline has no dynamic route
 
 ## Navigation details
 
-The index links to `/about`, `/fs`, and `/support`, in that order. Portfolio MainNav links to `/about#contact`, `/links`, and `/`. Existing shared Home items are now About (`/about`); shared Support items are now Home (`/`). Links remains available. Dedicated donation/payment controls and callback routes retain their destinations. The 404 Home link returns to the index. Support PageNav retains Links and now About; Links PageNav has Home and About.
+The index links to `/about`, `/fs`, and `/support`, in that order. Portfolio MainNav rows are Home (`/`, house), Contact (`/about#contact`, envelope-simple), and Links (`/links`, link), in that order. The primary sequence is Home -> About -> Links -> Support -> Home. Dedicated donation/payment controls and callback routes retain their destinations. The 404 Home link returns to the index. Links PageNav rows are Support (`/support`, tip-jar), then About (`/about`, user). Support PageNav rows are Links (`/links`, link), then Home (`/`, house). Support is the terminal primary destination, with a direct return to the index.
 
 Fiat, crypto, and TF2 are panels inside `/support`, not child routes. `supportNavigation.ts` switches `data-support-page` elements, manages focus and transitions, and adjusts scroll affordances. Browser Back is not a history of support panels.
 

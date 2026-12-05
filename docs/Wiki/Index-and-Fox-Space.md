@@ -1,6 +1,6 @@
 # Index and Fox Space foundation
 
-Development version `0.1.0-dev.1` establishes the route hierarchy. This cycle is open for owner review and manual acceptance; it is not a finalized release.
+Development version `1.1.0` establishes the route hierarchy. This cycle is open for owner review and manual acceptance; it is not a finalized release.
 
 | Route | Purpose |
 | --- | --- |
@@ -10,7 +10,7 @@ Development version `0.1.0-dev.1` establishes the route hierarchy. This cycle is
 | `/links` | Existing links and visual with revised shared navigation |
 | `/support` | Existing support methods, payment behavior, and supporter board |
 
-The index and FS use ordinary anchors and remain useful without JavaScript, animation, or audio. Existing layout typography and shared GUI audio are reused. `entrance.css` defines a black, monochrome presentation, horizontal desktop navigation, a stacked layout at 600px, and visible keyboard focus. Portfolio components/styles are retained. Contact anchors now point to `/about#contact`, and the portfolio has unique section IDs and a `top` target. Shared Home becomes About; shared Support becomes Home. Dedicated support actions and API return URLs are unchanged. No canonical URL was previously configured, so none is invented. Old external root-hash bookmarks need updating.
+The index and FS use ordinary anchors and remain useful without JavaScript, animation, or audio. Existing layout typography and shared GUI audio are reused. `entrance.css` defines a black, monochrome presentation, horizontal desktop navigation, a stacked layout at 600px, and visible keyboard focus. Portfolio components/styles are retained. Contact anchors now point to `/about#contact`, and the portfolio has unique section IDs and a `top` target. The primary sequence is Home -> About -> Links -> Support -> Home. About navigation rows are Home (`/`), Contact (`/about#contact`), Links (`/links`); Links rows are Support (`/support`), About (`/about`); Support rows are Links (`/links`), Home (`/`). Matching icons use house, envelope-simple, link, tip-jar, and user from the existing Phosphor system. Support is the terminal primary destination with a direct return to the index. Dedicated support actions and API return URLs are unchanged. No canonical URL was previously configured, so none is invented. Old external root-hash bookmarks need updating.
 
 ## Audio boundaries
 

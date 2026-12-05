@@ -6,6 +6,26 @@ const source = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 const built = route => source('.vercel/output/static/' + (route === '/' ? '' : route.slice(1) + '/') + 'index.html');
 const anchors = html => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .map(([, href, body]) => ({ href, label: body.replace(/<[^>]*>/g, '').trim() }));
+const navigation = (html, className) => {
+  const block = html.match(new RegExp(`<nav\\b[^>]*class="${className}"[^>]*>([\\s\\S]*?)<\\/nav>`));
+  assert(block, className);
+  return [...block[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, body]) => ({
+    href, label: body.replace(/<[^>]*>/g, '').trim(), icon: body.match(/class="ph ph-([a-z-]+)"/)?.[1],
+  }));
+};
+const aboutNavigation = [
+  { href: '/', label: 'Home', icon: 'house' },
+  { href: '/about#contact', label: 'Contact', icon: 'envelope-simple' },
+  { href: '/links', label: 'Links', icon: 'link' },
+];
+const linksNavigation = [
+  { href: '/support', label: 'Support', icon: 'tip-jar' },
+  { href: '/about', label: 'About', icon: 'user' },
+];
+const supportNavigation = [
+  { href: '/links', label: 'Links', icon: 'link' },
+  { href: '/', label: 'Home', icon: 'house' },
+];
 
 test('built static entrance and FS provide ordinary ordered links without procedural visuals', async () => {
   const index = await built('/');
@@ -34,12 +54,8 @@ test('portfolio retains content and unique section anchors at its new route', as
   assert.match(html, /data-scout-button/);
   assert.match(html, /<sunset-parallax/);
   assert.match(html, /data-contact-message/);
-  const nav = anchors(html);
-  assert(nav.some(a => a.href === '/about#contact' && a.label === 'Contact'));
-  assert(nav.some(a => a.href === '/' && a.label === 'Home'));
-  const links = anchors(await built('/links'));
-  assert(links.some(a => a.href === '/' && a.label === 'Home'));
-  assert(links.some(a => a.href === '/about' && a.label === 'About'));
+  assert.deepEqual(navigation(html, 'main-nav'), aboutNavigation);
+  assert.deepEqual(navigation(await built('/links'), 'page-nav'), linksNavigation);
 });
 
 test('all approved routes and internal anchor destinations resolve over local HTTP', { skip: !process.env.SITE_TEST_URL }, async () => {
@@ -60,4 +76,7 @@ test('all approved routes and internal anchor destinations resolve over local HT
   }
   assert.match(pages.get('/support'), /data-fiat-support/);
   assert.match(pages.get('/support'), /data-crypto-support/);
+  assert.deepEqual(navigation(pages.get('/about'), 'main-nav'), aboutNavigation);
+  assert.deepEqual(navigation(pages.get('/links'), 'page-nav'), linksNavigation);
+  assert.deepEqual(navigation(pages.get('/support'), 'page-nav'), supportNavigation);
 });

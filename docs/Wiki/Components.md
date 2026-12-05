@@ -6,7 +6,7 @@ Astro components render HTML from frontmatter and props. Browser scripts are imp
 | --- | --- |
 | `hero/Hero.astro` | Layered images, Scout button, scroll affordance; `hero.ts` handles movement, scrolling, random voice lines |
 | `about/About.astro` | Static introduction and animation asset |
-| `navigation/MainNav.astro` | Portfolio Contact, Links, Home anchors |
+| `navigation/MainNav.astro` | Portfolio Home, Contact, Links anchors |
 | `navigation/PageNav.astro` | Two props, `first` and `second`, each with label, href, and icon |
 | `projects/Projects.astro`, `ProjectCard.astro` | Map projects to numbered rows; card receives `project` and `index` |
 | `work/Work.astro`, `WorkCard.astro` | Work reel; optional `entries` prop defaults to work data; card receives `entry` and `index` |
