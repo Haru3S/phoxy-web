@@ -18,22 +18,22 @@ export function createLandscape(cols: number, rows: number): Blade[] {
   const blades: Blade[] = [];
   const budget = Math.min(1, MAX_BLADES / Math.max(1, cols * rows * 0.55));
   for (let row = 0; row < rows; row++) {
-    const screenY = (row + 0.5) / rows;
-    const depth = Math.max(0, (screenY - 0.2) / 0.8);
-    if (depth <= 0) continue;
-    const distance = 1 / (depth + 0.075);
     for (let col = 0; col < cols; col++) {
+      const jitter = hash(col + 29, row) - 0.5;
+      const depth = Math.max(0, ((row + 0.5 + jitter * 0.85) / rows - 0.1) / 0.9);
+      if (depth <= 0) continue;
+      const distance = 1 / (depth + 0.075);
       const worldX = ((col + 0.5) / cols - 0.5) * distance * 7;
       const warp = noise(worldX * 0.35, distance * 0.7) * 1.6;
-      const cluster = fbm(worldX + warp, distance * 1.3 + warp * 0.4);
+      const cluster = fbm((worldX + warp) * 0.55, (distance * 1.3 + warp * 0.4) * 0.55);
       const seed = hash(col + 1, row + 1);
       if (seed > (0.3 + cluster * 0.65) * budget || blades.length >= MAX_BLADES) continue;
-      const fade = smooth(Math.min(1, depth * 2.1));
+      const fade = distanceFade(depth);
       blades.push({
         x: col + (hash(col, row + 37) - 0.5) * 0.85 - cols / 2,
         y: row + (hash(col + 29, row) - 0.5) * 0.85 - rows / 2,
         worldX, distance, depth,
-        brightness: fade * (7 + depth * 24) * (0.45 + cluster * 0.8 + seed * 0.3),
+        brightness: fade * (9 + depth * 36) * (0.45 + cluster * 0.8 + seed * 0.3),
         variant: hash(col + 61, row + 23),
       });
     }
@@ -41,7 +41,17 @@ export function createLandscape(cols: number, rows: number): Blade[] {
   return blades;
 }
 
-export function fieldSize(width: number, height: number) {
-  const scale = Math.min(1, 1400 / Math.max(1, width), 900 / Math.max(1, height));
-  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+// No saturation knee: attenuation remains continuous throughout the field.
+export function distanceFade(depth: number) {
+  return Math.pow(Math.max(0, Math.min(1, depth)), 1.35);
+}
+
+export function fieldSize(width: number, height: number, cellWidth = 11, cellHeight = 11) {
+  const w = Math.max(1, width), h = Math.max(1, height);
+  const cw = Math.max(1, cellWidth), ch = Math.max(1, cellHeight);
+  // Reserve 1.5-2 cells at each edge, including outward rounding.
+  const scale = Math.min(1, (1400 - 4 * cw) / w, (900 - 4 * ch) / h);
+  const renderWidth = (Math.ceil(w * scale / cw) + 3) * cw;
+  const renderHeight = (Math.ceil(h * scale / ch) + 3) * ch;
+  return { width: renderWidth, height: renderHeight, displayWidth: renderWidth / scale, displayHeight: renderHeight / scale, scale };
 }

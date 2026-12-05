@@ -1,6 +1,6 @@
 # Index atmosphere and presentation
 
-Version `1.1.0` is owner-accepted. Implementation checkpoint `a045f1cb44e41b299f34ae53cf98815ed2bf27af` introduced the 1.2.0 atmosphere and audio preferences. The owner reviewed that implementation and directed the **1.2.1 atmospheric refinement** patch. Neither cycle has complete artistic or audible acceptance; version assignment does not imply finalization or publication. Historical development reports remain local under ignored `docs/reports/`.
+Version `1.1.0` is owner-accepted. Implementation checkpoint `a045f1cb44e41b299f34ae53cf98815ed2bf27af` introduced the 1.2.0 atmosphere and audio preferences. The owner reviewed that implementation and directed the **1.2.1 atmospheric refinement** patch. The owner subsequently accepted 1.2.1 and authorized target 1.2.2. Version 1.2.2 remains open for review; the approved wind asset and audible wind verification are still outstanding. Historical development reports remain local under ignored `docs/reports/`.
 
 ## Responsibilities and typography
 
@@ -23,7 +23,7 @@ The refinement reviewed the repository implementations rather than adding a new 
 | `sunsetParallax.ts` | Existing WebGL vertex/fragment shaders use depth attenuation and smooth transitions, bounded texture sizes, capped time deltas, visibility suspension, and explicit resource cleanup. Reuse these lifecycle and cost principles; the index needs no additional shader pass. |
 | `contactVisual.ts`, `notFoundVisual.ts`, `loveField.ts` | Canvas character systems use bounded streams/trails, projection, pointer state, timed decay, and visibility-aware frame scheduling. Particles use a fixed reusable pool rather than importing those page-specific effects. |
 
-The old 960x540 buffer and font size 10 stretched a coarse grid across the visible region. Version 1.2.1 uses font size 8 and a maximum 1400x900 logical buffer, scaling both axes together to retain viewport aspect ratio. Pixel density is explicitly 1, avoiding unbounded device-pixel-ratio multiplication. Rendering stays at 24 FPS; simulation uses visible elapsed time rather than frame counts. These are bounded quality choices, not verified hardware-performance results.
+The old 960x540 buffer and font size 10 stretched a coarse grid across the visible region. Version 1.2.1 originally used font size 8 and a maximum 1400x900 logical buffer, scaling both axes together to retain glyph proportions. The 1.2.2 correction below supersedes that original framing. Pixel density is explicitly 1, avoiding unbounded device-pixel-ratio multiplication. Rendering stays at 24 FPS; simulation uses visible elapsed time rather than frame counts. These are bounded quality choices, not verified hardware-performance results.
 
 ## Landscape, shared wind, and particles
 
@@ -60,3 +60,13 @@ Run `npm run check`, a credential-suppressed production build, all existing appl
 Synthetic tests do not establish actual glyph appearance, artistic acceptance, browser accessibility, audible balance, or mobile/GPU performance. Browser-host access was unavailable during refinement; the attempted native capture returned the wrong application's image, so no reliable visual/browser acceptance is claimed. Owner review remains required for the landscape, particles, wind sensitivity, typography, responsive spacing, keyboard/touch controls, static reduced-motion frame, and hardware cost. The earlier 1.2.0 verification limits remain open.
 
 All five routes, accepted navigation hierarchy, portfolio content, Fox Space placeholder, payment/API/database infrastructure, and Wiki workflow are preserved. See [Index and Fox Space foundation](Index-and-Fox-Space), [Architecture](Architecture), and [Testing and validation](Testing-and-Validation).
+
+## Version 1.2.2 geometry correction
+
+The prior row-constant depth, mid-field fade saturation, integer brightness levels, and one shared depth threshold for glyph families could reinforce horizontal bands. Depth now includes stable subcell offsets; attenuation uses a continuous power curve without the saturation knee, and glyph-family changes are distributed by deterministic blade variation. Integer monochrome output still has finite tonal resolution; no temporal randomness conceals it.
+
+Font size is now 11. The field begins near 10% of the surface, with larger formations (noise coordinates scaled by 0.55) and stronger foreground shading. Coverage, glyph size, feature scale, and resolution remain separate parameters. Cached geometry, 10,000-blade maximum, 36/18 particle draw limits, pixel density 1, and 24 FPS remain unchanged.
+
+Textmode rounds responsive grids down to complete cells. Previously the canvas was stretched exactly to the container, exposing unused grid margins and allowing rounding to distort glyph proportions. The renderer now reads actual cell metrics after setup and on resize. Logical dimensions round outward to whole cells and reserve 3-4 extra cells per axis, centered as 1.5-2 cells of overscan at each edge. The logical size remains within 1400x900 by reserving overscan before calculating a uniform scale. CSS centers the uniformly scaled canvas in both axes and the existing decorative container clips excess without affecting layout or pointer input. Cursor force continues to use window.innerWidth. Particles and grass share the centered oversized grid.
+
+Navigation now uses a 48rem desktop group maximum, 56px minimum height, 18px Space Grotesk text, and a 16rem stacked mobile maximum. Identity, springs, controls, audio, routes and infrastructure are unchanged. Synthetic coverage checks cover cell alignment, uniform display scale, coverage and bounds across desktop/mobile/ultrawide/orientation sizes. Browser host access remains unavailable; actual edge coverage and artistic appearance require owner review.

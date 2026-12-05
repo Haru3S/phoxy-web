@@ -114,9 +114,17 @@ test('landscape caches deterministic clustered depth and maintains bounded propo
   assert(average(near)>average(far)*4);
   assert(Math.abs(api.noise(1,2)-api.noise(1.001,2))<0.01);
   assert(Math.abs(api.fbm(2,3)-api.fbm(2,3.001))<0.01);
-  for(const [w,h] of [[1920,1080],[390,844],[3840,2160],[800,1600]]) {
+  for(const [w,h] of [[1920,1080],[390,844],[844,390],[3840,2160],[800,1600],[5120,1440],[320,568]]) {
     const size=api.fieldSize(w,h);assert(size.width<=1400 && size.height<=900);
-    assert(Math.abs(size.width/size.height-w/h)<0.003);
+    assert(size.displayWidth>w && size.displayHeight>h);
+    assert.equal(size.width%11,0);assert.equal(size.height%11,0);
+    assert(Math.abs(size.displayWidth/size.width-size.displayHeight/size.height)<1e-10);
+    for(let d=0.01;d<0.99;d+=0.01) assert(api.distanceFade(d+0.001)>api.distanceFade(d));
+    assert(api.distanceFade(0.001)<0.001);
+    const actual=api.fieldSize(w,h,7,13);
+    assert.equal(actual.width%7,0);assert.equal(actual.height%13,0);
+    assert(actual.width<=1400 && actual.height<=900);
+    assert(actual.displayWidth>w && actual.displayHeight>h);
   }
 });
 
@@ -230,7 +238,7 @@ test('Textmode field stops in hidden/reduced modes, stays black until drawn, and
     plugins:[{name:'isolated-textmode',setup(b){b.onResolve({filter:/^textmode.js$/},()=>({path:'textmode',namespace:'test'}));
       b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:'export const textmode = {create: () => globalThis.fakeRenderer}'}));}}]});
   const h=harness(),Target=h.document.constructor,media=Object.assign(new Target(),{matches:false});let draws=0,destroyed=0,stops=0,disconnected=0,redraws=0,loops=0,removed=0,resizeCallback;const sizes=[];
-  const canvas=Object.assign(new Target(),{setAttribute(){},remove(){removed++;}});
+  const canvas=Object.assign(new Target(),{style:{},setAttribute(){},remove(){removed++;}});
   const fakeRenderer={canvas,grid:{cols:4,rows:4},frameRate(){},draw(fn){this.fn=fn;},setup(fn){fn();return Promise.resolve();},
     background(){draws++;},push(){},translate(){},char(){},charColor(){},cellColor(){},point(){},pop(){},
     noLoop(){stops++;},loop(){loops++;},redraw(){redraws++;},resizeCanvas(w,h){sizes.push([w,h]);},destroy(){destroyed++;}};
@@ -241,7 +249,7 @@ test('Textmode field stops in hidden/reduced modes, stays black until drawn, and
   assert.equal(container.dataset.ready,undefined);fakeRenderer.fn();assert.equal(container.dataset.ready,'true');
   h.document.hidden=true;h.document.emit('visibilitychange');fakeRenderer.fn();assert.equal(draws,1);assert(stops>0);
   h.document.hidden=false; media.matches=true;media.emit('change');assert(redraws>0);
-  const loopsBefore=loops; resizeCallback();assert.equal(loops,loopsBefore);assert.equal(sizes.length,1);
+  const loopsBefore=loops; resizeCallback();assert.equal(loops,loopsBefore);assert.equal(sizes.length,2);
   assert(sizes[0][0]<=1400 && sizes[0][1]<=900);
   canvas.emit('webglcontextlost',{preventDefault(){}});
   assert.equal(destroyed,1);assert.equal(disconnected,1);assert.equal(removed,1);assert.equal(container.dataset.ready,undefined);

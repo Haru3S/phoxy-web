@@ -1,12 +1,12 @@
 .index-place { min-height: 100svh; background: #000; color: #bbb; position: relative; isolation: isolate; display: flex; align-items: center; flex-direction: column; padding: 28vh 1.5rem 8rem; gap: clamp(3rem, 10vh, 7rem); }
 .index-place h1 { margin: 0; font: 500 0.875rem/1.5 'Adwaita Mono', monospace; letter-spacing: 0.22em; text-align: center; z-index: 1; }
-.index-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); width: min(100%, 38rem); padding: 0.75rem; z-index: 1; }
-.index-links a { display: grid; place-items: center; min-height: 3rem; color: #ddd; text-decoration: none; font: 500 1rem/1.5 'Space Grotesk Variable', sans-serif; touch-action: manipulation; }
-.index-links a span { display: grid; place-items: center; width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border: 1px solid #666; background: #030303; transform-origin: center; pointer-events: none; }
+.index-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); width: min(100%, 48rem); padding: 0.75rem; z-index: 1; }
+.index-links a { display: grid; place-items: center; min-height: 3.5rem; color: #ddd; text-decoration: none; font: 500 1.125rem/1.5 'Space Grotesk Variable', sans-serif; touch-action: manipulation; }
+.index-links a span { display: grid; place-items: center; width: 100%; min-height: 3.5rem; padding: 0.5rem 0.75rem; border: 1px solid #666; background: #030303; transform-origin: center; pointer-events: none; }
 .index-links a:hover span { border-color: #aaa; color: #fff; }
 .index-place :focus-visible { outline: 2px solid #ddd; outline-offset: 5px; }
 .index-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-.index-field canvas { width: 100%; height: 100%; display: block; opacity: 0; }
+.index-field canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: none; display: block; opacity: 0; }
 .index-field[data-ready] canvas { opacity: 1; }
 .index-controls { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 1rem; display: flex; gap: 0.5rem; z-index: 3; }
 .index-controls button { width: 44px; height: 44px; border: 0; background: #000; color: #aaa; font-size: 1.5rem; cursor: pointer; }
@@ -32,4 +32,4 @@
 .audio-preferences input[type="range"]::-moz-range-progress { height: 5px; border-radius: 2.5px; background: #aaa; }
 .audio-preferences input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 8px; height: 16px; border: 1px solid #777; border-radius: 4px; background: var(--handle); }
 @media (forced-colors: active) { .audio-preferences input[type="range"] { appearance: auto; -webkit-appearance: auto; } }
-@media (max-width: 600px) { .index-place { padding-top: 20vh; gap: 2rem; } .index-links { grid-template-columns: 1fr; gap: 1.5rem; max-width: 13rem; } }
+@media (max-width: 600px) { .index-place { padding-top: 20vh; gap: 2rem; } .index-links { grid-template-columns: 1fr; gap: 1.5rem; max-width: 16rem; } }

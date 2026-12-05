@@ -60,6 +60,8 @@ test('index atmosphere preserves semantic links and FS stays static', async () =
   assert.match(css, /::-webkit-slider-thumb/);
   assert.match(css, /::-moz-range-thumb/);
   assert.match(css, /forced-colors: active/);
+  assert.match(css, /48rem/);assert.match(css, /min-height: 3.5rem/);
+  assert.match(css, /1.125rem/);assert.match(css, /translate\(-50%, -50%\)/);
 });
 
 test('portfolio retains content and unique section anchors at its new route', async () => {

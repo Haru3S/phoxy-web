@@ -27,3 +27,5 @@ Statements about behavior come from source inspection and local checks. They do 
 The staged source lives in `docs/Wiki/`, following the repository's existing lowercase `docs/` convention. Copy the Markdown pages together to a GitHub Wiki to retain navigation. Extensionless links target Wiki page names; repository file links target GitHub, so they survive publication. Local completion reports belong in ignored `docs/reports/` and are not Wiki pages.
 
 Fox Space is a planned community forum represented only by a static `/fs` placeholder; no forum backend or account system is implemented.
+
+The owner accepted 1.2.1 at checkpoint `e72e81a21f25237d2928e71720300718ec9b3cc2` and authorized target 1.2.2 for landscape depth, viewport coverage, and navigation proportions. This records acceptance without a separate finalization cycle; 1.2.2 remains open for review.
