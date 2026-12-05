@@ -5,7 +5,14 @@ abort "Development only" unless Rails.env.development?
 raise "Unsafe registration" if SiteSetting.allow_new_registrations
 state_dir = Rails.root.join("tmp/fox-space")
 FileUtils.mkdir_p(state_dir, mode: 0o700)
-admin = User.find_by(username: "fs_dev_admin")
+previous = state_dir.join("fixtures.json").exist? ? JSON.parse(File.read(state_dir.join("fixtures.json"))) : {}
+admin = if previous["admin_id"]
+  User.find(previous.fetch("admin_id"))
+elsif previous["admin"]
+  User.find_by!(username_lower: previous.fetch("admin").downcase)
+else
+  User.find_by(username: "fs_dev_admin")
+end
 unless admin
   password = SecureRandom.base64(36)
   admin = User.create!(username: "fs_dev_admin", email: "fs-admin@example.invalid", password: password, active: true, approved: true, admin: true)
@@ -35,7 +42,6 @@ component = Theme.find_by(name: "fox-space-component development")
 component = RemoteTheme.import_theme_from_directory("/fs-themes/fox-space-component", theme_id: component&.id)
 main.child_themes << component unless main.child_themes.include?(component)
 main.set_default!
-previous = state_dir.join("fixtures.json").exist? ? JSON.parse(File.read(state_dir.join("fixtures.json"))) : {}
-state = previous.merge({ admin: admin.username, category_id: category.id, topic_id: post.topic_id, theme_id: main.id, component_id: component.id })
+state = previous.merge({ "admin" => admin.username, "admin_id" => admin.id, "category_id" => category.id, "topic_id" => post.topic_id, "theme_id" => main.id, "component_id" => component.id })
 File.write(state_dir.join("fixtures.json"), JSON.pretty_generate(state), mode: "w", perm: 0o600)
 puts "Development admin, native category/topic/reply, theme and component prepared; credentials stored locally only"
