@@ -1,4 +1,4 @@
-import { PHYSICS_KEY, physicsEnabled, stepSpring, wind, type Spring } from './indexEnvironment';
+import { PHYSICS_KEY, createEnvironment, cursorForce, environmentalWind, physicsEnabled, stepEnvironment, stepSpring, type Spring } from './indexEnvironment';
 import { AUDIO_DEFAULTS, getAudioPreferences, setAudioPreferences, subscribeAudioPreferences } from './audioPreferences';
 import { startIndexAmbience } from './indexAmbience';
 
@@ -23,7 +23,7 @@ export function initIndex() {
   const reflect = () => {
     toggle.setAttribute('aria-pressed', String(enabled));
     toggle.disabled = reduced.matches;
-    toggle.title = reduced.matches ? 'Physics disabled by reduced-motion preference' : 'Navigation physics';
+    toggle.title = reduced.matches ? 'Navigation wind disabled by reduced-motion preference' : `Navigation wind: ${enabled ? 'on' : 'off'}`;
   };
   toggle.addEventListener('click', () => {
     enabled = !enabled;
@@ -46,29 +46,46 @@ export function initIndex() {
   }, { signal });
   const ui = root.querySelector<HTMLInputElement>('[data-interface-volume]')!;
   const ambience = root.querySelector<HTMLInputElement>('[data-ambience-volume]')!;
-  const muted = root.querySelector<HTMLInputElement>('[data-global-mute]')!;
+  const muted = root.querySelector<HTMLButtonElement>('[data-global-mute]')!;
   const sync = () => {
-    const p = getAudioPreferences(); ui.value = String(p.interface * 100); ambience.value = String(p.ambience * 100); muted.checked = p.muted;
+    const p = getAudioPreferences(); ui.value = String(p.interface * 100); ambience.value = String(p.ambience * 100);
+    muted.setAttribute('aria-pressed', String(p.muted));
+    muted.title = p.muted ? 'Unmute all audio' : 'Mute all audio';
+    muted.querySelector('i')!.className = `ph ph-speaker-${p.muted ? 'slash' : 'high'}`;
+    for (const control of [ui, ambience]) control.style.setProperty('--volume', `${control.value}%`);
     root.querySelector('[data-interface-output]')!.textContent = `${Math.round(p.interface * 100)}%`;
     root.querySelector('[data-ambience-output]')!.textContent = `${Math.round(p.ambience * 100)}%`;
   };
-  for (const control of [ui, ambience, muted]) control.addEventListener('input', () => {
-    setAudioPreferences({ interface: Number(ui.value) / 100, ambience: Number(ambience.value) / 100, muted: muted.checked });
+  for (const control of [ui, ambience]) control.addEventListener('input', () => {
+    setAudioPreferences({ ...getAudioPreferences(), interface: Number(ui.value) / 100, ambience: Number(ambience.value) / 100 });
   }, { signal });
+  muted.addEventListener('click', () => setAudioPreferences({ ...getAudioPreferences(), muted: !getAudioPreferences().muted }), { signal });
   root.querySelector('[data-audio-reset]')!.addEventListener('click', () => setAudioPreferences({ ...AUDIO_DEFAULTS }), { signal });
   const unsubscribe = subscribeAudioPreferences(sync);
   sync(); reflect();
   startIndexAmbience(signal);
-  const environment = { time: 0 };
+  const environment = createEnvironment();
+  const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const neutral = () => { environment.target = 0; };
+  window.addEventListener('pointermove', event => {
+    if (!hover.matches || reduced.matches || document.hidden || event.pointerType === 'touch') return;
+    environment.target = cursorForce(event.clientX, window.innerWidth);
+  }, { signal, passive: true });
+  document.addEventListener('pointerleave', neutral, { signal });
+  window.addEventListener('pointerout', event => { if (!event.relatedTarget) neutral(); }, { signal });
+  window.addEventListener('pointercancel', neutral, { signal });
+  window.addEventListener('blur', neutral, { signal });
+  window.addEventListener('resize', neutral, { signal, passive: true });
+  hover.addEventListener('change', neutral, { signal });
   let frame = 0, last = 0;
   const tick = (now: number) => {
     frame = 0;
     if (signal.aborted || document.hidden || reduced.matches) return;
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
-    last = now; environment.time += dt;
+    last = now; stepEnvironment(environment, dt);
     links.forEach((link, i) => {
       if (!enabled || link.matches(':hover, :focus-within, :active')) return;
-      const breeze = wind(i * 1.8, 0, environment.time);
+      const breeze = environmentalWind(environment, i * 1.8, 0);
       springs[i] = springs[i].map((spring, axis) => stepSpring(spring, breeze * [2.7, 5.2, 0.4][axis], dt, [3, 6, 0.5][axis]));
       const [x, y, angle] = springs[i].map(s => s.position);
       surfaces[i].style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
@@ -78,18 +95,19 @@ export function initIndex() {
   const resume = () => {
     if (frame) cancelAnimationFrame(frame);
     frame = 0; last = 0;
+    neutral();
     enabled = physicsEnabled(saved, reduced.matches); reset(); reflect();
     if (!document.hidden && !reduced.matches && !signal.aborted) frame = requestAnimationFrame(tick);
   };
   document.addEventListener('visibilitychange', resume, { signal });
-  reduced.addEventListener('change', () => { environment.time = 0; resume(); }, { signal });
+  reduced.addEventListener('change', () => { Object.assign(environment, createEnvironment()); resume(); }, { signal });
   window.addEventListener('storage', event => {
     if (event.key === PHYSICS_KEY || event.key === null) { saved = event.newValue; resume(); }
   }, { signal });
   const field = root.querySelector<HTMLElement>('[data-index-field]')!;
   void import('./indexField').then(({ mountField }) => {
-    if (!signal.aborted) { try { mountField(field, environment, signal); } catch { /* Keep static field. */ } }
-  }).catch(() => { /* Keep static field on unsupported WebGL/import. */ });
+    if (!signal.aborted) { try { mountField(field, environment, signal); } catch { /* Pure-black fallback. */ } }
+  }).catch(() => { /* Pure-black fallback on unsupported WebGL/import. */ });
   window.addEventListener('pagehide', () => {
     controller.abort(); if (frame) cancelAnimationFrame(frame); reset(); unsubscribe(); delete root.dataset.initialized;
   }, { once: true, signal });

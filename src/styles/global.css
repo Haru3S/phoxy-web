@@ -252,6 +252,18 @@ h6 {
   font-family: "Space Grotesk Variable", sans-serif;
 }
 
+/* Interface defaults; content keeps Inter, explicit artistic/technical uses may override. */
+nav,
+button,
+input,
+select,
+label,
+summary,
+[role="tab"],
+[role="menu"] {
+  font-family: "Space Grotesk Variable", sans-serif;
+}
+
 code,
 pre,
 .mono {

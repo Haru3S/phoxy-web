@@ -40,6 +40,13 @@ test('index atmosphere preserves semantic links and FS stays static', async () =
   assert.match(index, /data-physics-toggle/);
   assert.match(index, /data-audio-panel/);
   assert.match(index, /data-index-field/);
+  assert.doesNotMatch(index, /<pre|audio-note|approved audio asset|type="checkbox"/);
+  assert.match(index, /ph-wind/);
+  assert.match(index, /data-global-mute[^>]*aria-label="Mute all audio"[^>]*aria-pressed="false"/);
+  for (const id of ['interface-volume','ambience-volume']) {
+    assert.match(index, new RegExp(`<label for="${id}"`));
+    assert.match(index, new RegExp(`<input id="${id}"[^>]*type="range"[^>]*min="0"[^>]*max="100"[^>]*step="1"`));
+  }
   for (const html of [fs]) {
     assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ''), /<canvas|<form|class="[^"]*(?:load-enter|visual-enter)|data-textmode|<audio/i);
     assert.match(html, /<h1\b/);
@@ -48,6 +55,11 @@ test('index atmosphere preserves semantic links and FS stays static', async () =
   assert.match(css, /:focus-visible/);
   assert.match(css, /max-width: 600px/);
   assert.doesNotMatch(css, /animation:|transition:|@keyframes/);
+  assert.match(css, /Space Grotesk Variable/);
+  assert.match(css, /output\s*\{[^}]*Adwaita Mono/);
+  assert.match(css, /::-webkit-slider-thumb/);
+  assert.match(css, /::-moz-range-thumb/);
+  assert.match(css, /forced-colors: active/);
 });
 
 test('portfolio retains content and unique section anchors at its new route', async () => {

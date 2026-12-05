@@ -46,4 +46,4 @@ Related: [Design system](Design-System), [Features](Features), [Data management]
 
 ## Index atmosphere and shared audio preferences
 
-Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.
+Version 1.1.0 was accepted by the owner. The open 1.2.1 refinement cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

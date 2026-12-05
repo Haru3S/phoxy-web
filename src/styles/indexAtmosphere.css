@@ -1,25 +1,35 @@
 .index-place { min-height: 100svh; background: #000; color: #bbb; position: relative; isolation: isolate; display: flex; align-items: center; flex-direction: column; padding: 28vh 1.5rem 8rem; gap: clamp(3rem, 10vh, 7rem); }
 .index-place h1 { margin: 0; font: 500 0.875rem/1.5 'Adwaita Mono', monospace; letter-spacing: 0.22em; text-align: center; z-index: 1; }
-.index-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4.5vw, 5.5rem); width: min(100%, 72rem); padding: 0.75rem; z-index: 1; }
-.index-links a { display: grid; place-items: center; min-height: 3.5rem; color: #ddd; text-decoration: none; font: 500 1rem/1.5 'Inter Variable', sans-serif; touch-action: manipulation; }
-.index-links a span { display: grid; place-items: center; width: 100%; min-height: 3.5rem; padding: 0.75rem 1rem; border: 1px solid #666; background: #030303; transform-origin: center; pointer-events: none; }
+.index-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); width: min(100%, 38rem); padding: 0.75rem; z-index: 1; }
+.index-links a { display: grid; place-items: center; min-height: 3rem; color: #ddd; text-decoration: none; font: 500 1rem/1.5 'Space Grotesk Variable', sans-serif; touch-action: manipulation; }
+.index-links a span { display: grid; place-items: center; width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border: 1px solid #666; background: #030303; transform-origin: center; pointer-events: none; }
 .index-links a:hover span { border-color: #aaa; color: #fff; }
 .index-place :focus-visible { outline: 2px solid #ddd; outline-offset: 5px; }
-.index-field { position: absolute; inset: 48% 0 0; overflow: hidden; pointer-events: none; z-index: -1; mask-image: linear-gradient(transparent, #000 80%); }
-.index-field pre { position: absolute; inset: 0; overflow: hidden; margin: 0; color: #252525; font: 12px/1.8 'Adwaita Mono', monospace; white-space: pre; letter-spacing: 0.45em; }
+.index-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .index-field canvas { width: 100%; height: 100%; display: block; opacity: 0; }
-.index-field[data-ready] pre { visibility: hidden; }
 .index-field[data-ready] canvas { opacity: 1; }
 .index-controls { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 1rem; display: flex; gap: 0.5rem; z-index: 3; }
 .index-controls button { width: 44px; height: 44px; border: 0; background: #000; color: #aaa; font-size: 1.5rem; cursor: pointer; }
+.index-controls button[data-physics-toggle][aria-pressed="false"] { color: #888; }
+.index-controls button[data-physics-toggle][aria-pressed="false"]::after { content: ''; display: block; width: 1.4rem; height: 1px; background: currentColor; transform: translate(0.55rem, -0.75rem) rotate(-45deg); }
 .index-controls button[aria-pressed="true"] { color: #fff; }
 .index-controls button:disabled { color: #777; cursor: default; }
-.audio-preferences { position: fixed; right: 1rem; bottom: 4.5rem; z-index: 4; width: min(20rem, calc(100vw - 2rem)); max-height: calc(100svh - 6rem); overflow: auto; border: 1px solid #666; padding: 1.25rem; background: #080808; color: #ddd; font: 1rem/1.5 'Inter Variable', sans-serif; }
+.audio-preferences { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 4.5rem; z-index: 4; width: min(18rem, calc(100vw - 2rem)); max-height: calc(100svh - 6rem); overflow: auto; border: 1px solid #555; padding: 0.75rem 1rem 1rem; background: #000; color: #ddd; font: 500 0.875rem/1.5 'Space Grotesk Variable', sans-serif; }
 .audio-preferences[hidden] { display: none; }
-.audio-preferences h2 { margin: 0 0 1rem; font: 500 1.25rem 'Space Grotesk Variable', sans-serif; }
-.audio-preferences label { display: block; margin-top: 0.75rem; }
-.audio-preferences output { float: right; }
-.audio-preferences input[type="range"] { width: 100%; accent-color: #ddd; min-height: 30px; }
-.audio-preferences button { background: #000; color: #ddd; border: 1px solid #666; padding: 0.5rem; margin-top: 1rem; cursor: pointer; }
-.audio-note { color: #999; font-size: 0.875rem; }
-@media (max-width: 600px) { .index-place { padding-top: 20vh; gap: 2rem; } .index-links { grid-template-columns: 1fr; gap: 1.5rem; max-width: 20rem; } .index-field { top: 40%; } }
+.audio-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.audio-preferences h2 { margin: 0; font: 500 1rem/1.5 'Space Grotesk Variable', sans-serif; }
+.audio-actions { display: flex; gap: 0.25rem; }
+.audio-actions button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: #000; color: #aaa; border: 1px solid transparent; font-size: 1.125rem; cursor: pointer; }
+.audio-actions button:hover { border-color: #666; color: #fff; }
+.audio-actions button[aria-pressed="true"] { border-color: #aaa; color: #fff; }
+.audio-preferences label { display: flex; justify-content: space-between; gap: 1rem; }
+.audio-preferences output { font: 400 0.75rem/1.75 'Adwaita Mono', monospace; color: #aaa; }
+.audio-preferences input[type="range"] { --volume: 100%; --handle: #aaa; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 0 0 0.25rem; padding: 0; background: transparent; cursor: pointer; }
+.audio-preferences input[type="range"]:hover, .audio-preferences input[type="range"]:active { --handle: #fff; }
+.audio-preferences input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 2.5px; background: linear-gradient(to right, #aaa 0 var(--volume), #292929 var(--volume) 100%); }
+.audio-preferences input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 8px; height: 16px; margin-top: -5.5px; border: 1px solid #777; border-radius: 4px; background: var(--handle); }
+.audio-preferences input[type="range"]::-moz-range-track { height: 5px; border-radius: 2.5px; background: #292929; }
+.audio-preferences input[type="range"]::-moz-range-progress { height: 5px; border-radius: 2.5px; background: #aaa; }
+.audio-preferences input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 8px; height: 16px; border: 1px solid #777; border-radius: 4px; background: var(--handle); }
+@media (forced-colors: active) { .audio-preferences input[type="range"] { appearance: auto; -webkit-appearance: auto; } }
+@media (max-width: 600px) { .index-place { padding-top: 20vh; gap: 2rem; } .index-links { grid-template-columns: 1fr; gap: 1.5rem; max-width: 13rem; } }

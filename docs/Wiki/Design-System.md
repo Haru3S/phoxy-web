@@ -18,6 +18,16 @@ The site uses a monochrome base, large typography, thin rules, procedural text/c
 
 The layout loads Inter Variable for body text, Space Grotesk Variable for headings, and Adwaita Mono at weights 400/700 for technical labels. Regular Phosphor icons use `ph ph-*` classes. Fonts and icon assets are installed dependencies rather than remote font services.
 
+Version 1.2.1 establishes this convention for new and directly related work:
+
+| Typeface | Use |
+| --- | --- |
+| Space Grotesk Variable | Structure and interface: headings, navigation, buttons, menus, tabs, labels, settings, interactive controls |
+| Inter Variable | Reading content: body text, paragraphs, articles, descriptions, documentation, explanations |
+| Adwaita Mono | Code, technical content, numerical readouts, and deliberate identity or artistic typography |
+
+The index heading `Phoxy / Fox` intentionally remains Adwaita Mono. Its navigation and audio labels use Space Grotesk; percentages use Adwaita Mono. Global interface defaults reuse existing font imports without adding assets or duplicate font declarations. Explicit artistic/technical treatments can override these defaults; this patch does not redesign unrelated pages. Inter remains the content default rather than the interface default.
+
 CSS is split between imported global/page/feature styles and scoped `<style>` blocks. Large headings use `clamp()`, tight tracking, and `.lens-text` treatments. Components may define local colors; procedural renderers have their own palettes. Responsive rules are feature-specific, commonly using a 700px breakpoint. Avoid treating that value as a universal layout abstraction.
 
 ## Motion and progressive behavior
@@ -46,4 +56,4 @@ Shared UI audio waits for trusted primary pointer input, keyboard input, or nati
 
 ## Index atmosphere and shared audio preferences
 
-Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.
+Version 1.1.0 was accepted by the owner. The open 1.2.1 refinement cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

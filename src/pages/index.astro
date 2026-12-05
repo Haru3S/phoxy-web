@@ -1,14 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/indexAtmosphere.css';
-const field = Array.from({ length: 22 }, (_, row) => Array.from({ length: 110 }, (_, col) => {
-  const value = Math.abs(Math.sin(row * 311.7 + col * 127.1));
-  return value < 0.2 + row / 45 ? ['/', '|', '\\'][col % 3] : ' ';
-}).join('')).join('\n');
 ---
 <Layout title="Phoxy Fox" description="Phoxy Fox - About Me, Fox Space, and Support.">
   <main class="index-place" data-index-atmosphere aria-labelledby="index-title">
-    <div class="index-field" data-index-field aria-hidden="true"><pre>{field}</pre></div>
+    <div class="index-field" data-index-field aria-hidden="true"></div>
     <h1 id="index-title">Phoxy / Fox</h1>
     <nav class="index-links" aria-label="Primary navigation">
       <a href="/about"><span>About Me</span></a>
@@ -16,19 +12,26 @@ const field = Array.from({ length: 22 }, (_, row) => Array.from({ length: 110 },
       <a href="/support"><span>Support</span></a>
     </nav>
     <aside class="index-controls" aria-label="Index preferences">
-      <button type="button" data-physics-toggle aria-label="Navigation physics" aria-pressed="false" title="Navigation physics"><i class="ph ph-prohibit" aria-hidden="true"></i></button>
+      <button type="button" data-physics-toggle aria-label="Navigation wind" aria-pressed="false" title="Navigation wind"><i class="ph ph-wind" aria-hidden="true"></i></button>
       <button type="button" data-audio-toggle aria-label="Audio preferences" aria-expanded="false" aria-controls="audio-preferences" title="Audio preferences"><i class="ph ph-speaker-high" aria-hidden="true"></i></button>
     </aside>
     <section id="audio-preferences" class="audio-preferences" data-audio-panel aria-label="Audio preferences" hidden>
-      <h2>Audio</h2>
+      <header class="audio-header">
+        <h2>Audio</h2>
+        <div class="audio-actions">
+          <button type="button" data-global-mute aria-label="Mute all audio" aria-pressed="false" title="Mute all audio"><i class="ph ph-speaker-high" aria-hidden="true"></i></button>
+          <button type="button" data-audio-reset aria-label="Reset audio to defaults" title="Reset audio to defaults"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i></button>
+        </div>
+      </header>
       <label for="interface-volume">Interface <output data-interface-output for="interface-volume">100%</output></label>
-      <input id="interface-volume" data-interface-volume type="range" min="0" max="100" value="100" />
+      <input id="interface-volume" data-interface-volume type="range" min="0" max="100" step="1" value="100" />
       <label for="ambience-volume">Ambience <output data-ambience-output for="ambience-volume">100%</output></label>
-      <input id="ambience-volume" data-ambience-volume type="range" min="0" max="100" value="100" />
-      <p class="audio-note">Wind ambience awaits an approved audio asset.</p>
-      <label><input type="checkbox" data-global-mute /> Mute all audio</label>
-      <button type="button" data-audio-reset>Reset audio to defaults</button>
+      <input id="ambience-volume" data-ambience-volume type="range" min="0" max="100" step="1" value="100" />
     </section>
   </main>
 </Layout>
-<script>import '../scripts/indexAtmosphere';</script>
+<script>
+  import '../scripts/indexAtmosphere';
+  import { WIND_ASSET } from '../scripts/indexAmbience';
+  if (import.meta.env.DEV && !WIND_ASSET) console.info('[Index ambience] No approved wind asset is configured; ambience playback is inactive.');
+</script>
