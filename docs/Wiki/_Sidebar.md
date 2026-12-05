@@ -35,3 +35,5 @@
 - [Troubleshooting](Troubleshooting)
 - [Wiki maintenance](Wiki-Maintenance)
 - [Glossary](Glossary)
+
+- [Index and Fox Space](Index-and-Fox-Space)

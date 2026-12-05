@@ -5,7 +5,7 @@ Astro combines build-time portfolio pages with routes that opt into request-time
 ```mermaid
 flowchart TD
     Content[Versioned TypeScript data and public assets] --> Build[Astro build]
-    Build --> Static[Homepage, links, 404, visitor badge]
+    Build --> Static[Index, portfolio, Fox Space placeholder, links, 404, visitor badge]
     Visitor[Browser] --> Static
     Visitor --> Support[Support page rendered per request]
     Support --> Ledger[(Neon support_contributions)]
@@ -22,6 +22,8 @@ flowchart TD
     Transaction --> Pending
     Transaction --> Ledger
 ```
+
+The `/` entrance and `/fs` placeholder are static Astro pages sharing typography and UI audio through Layout. `/about` retains the portfolio components. Fox Space has no database, authentication, or forum service. See [Index and Fox Space](Index-and-Fox-Space).
 
 ## Rendering and frontend
 

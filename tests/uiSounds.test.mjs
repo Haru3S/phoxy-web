@@ -6,7 +6,9 @@ import { build } from 'esbuild';
 const bundle = await build({ entryPoints: ['src/scripts/uiSounds.ts'], bundle: true,
   write: false, platform: 'browser', format: 'iife' });
 
-function harness(ready = true) {
+function harness(ready = true, unlocked = true) {
+  class PointerEvent {}
+  class KeyboardEvent {}
   const listeners = new Map(), audio = [];
   class Element {
     constructor(kind, parent = null) { this.kind = kind; this.parent = parent; }
@@ -41,15 +43,18 @@ function harness(ready = true) {
   const document = { addEventListener(type, listener, options) {
     const list = listeners.get(type) ?? []; list.push({ listener, capture: options?.capture }); listeners.set(type, list);
   } };
-  runInNewContext(bundle.outputFiles[0].text, { document, Element, HTMLButtonElement: Button,
+  const evaluate = () => runInNewContext(bundle.outputFiles[0].text, { document, Element, PointerEvent, KeyboardEvent, HTMLButtonElement: Button,
     HTMLInputElement: Input, HTMLMediaElement: { HAVE_CURRENT_DATA: 2 }, Audio });
+  evaluate();
   const emit = (type, target, extra = {}, localHandler = () => {}) => {
-    const event = { target, pointerType: 'mouse', relatedTarget: null, preventDefault() { this.prevented = true; }, ...extra };
+    const event = Object.assign(type.startsWith('pointer') ? new PointerEvent() : type === 'keydown' ? new KeyboardEvent() : {},
+      { target, pointerType: 'mouse', button: 0, isPrimary: true, isTrusted: true, relatedTarget: null, preventDefault() { this.prevented = true; }, ...extra });
     const handlers = listeners.get(type) ?? [];
     handlers.filter(x => x.capture).forEach(x => x.listener(event)); localHandler();
     handlers.filter(x => !x.capture).forEach(x => x.listener(event)); return event;
   };
-  return { audio, emit, Element, Button, Input };
+  if (unlocked) emit('keydown', new Element('body'), { key: 'Tab' });
+  return { audio, emit, Element, Button, Input, evaluate };
 }
 
 test('labels, native choices and their children share one rollover and one release', () => {
@@ -156,4 +161,33 @@ test('preload readiness coalesces early rollovers and dynamic controls need no r
   assert.equal(audio[0].plays, 0); audio[0].listeners.get('canplay')();
   assert.equal(audio[0].plays, 1);
   emit('pointerover', new Button()); assert.equal(audio[0].plays, 2);
+});
+
+test('load, hover, synthetic input and nonprimary pointers do not unlock audio', () => {
+  const { audio, emit, Button } = harness(true, false);
+  const button = new Button();
+  emit('pointerover', button);
+  emit('click', button, { isTrusted: false });
+  emit('pointerdown', button, { isPrimary: false });
+  emit('pointerover', button);
+  assert.deepEqual(audio.map(x => x.plays), [0, 0, 0]);
+  emit('pointerdown', button, { pointerType: 'touch' });
+  emit('click', button);
+  assert.equal(audio[1].plays, 1);
+  emit('pointerover', new Button());
+  assert.equal(audio[0].plays, 1);
+});
+
+test('keyboard unlock, duplicate evaluation, and playback failure preserve controls', () => {
+  const { audio, emit, Button, evaluate } = harness(true, false);
+  evaluate();
+  assert.equal(audio.length, 3);
+  const button = new Button();
+  emit('keydown', button, { key: 'Enter' });
+  emit('click', button);
+  assert.equal(audio[1].plays, 1);
+  audio[1].play = () => { throw new Error('Playback unavailable'); };
+  let navigated = false;
+  assert.doesNotThrow(() => emit('click', new Button(), {}, () => { navigated = true; }));
+  assert.equal(navigated, true);
 });

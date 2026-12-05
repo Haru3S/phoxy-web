@@ -2,7 +2,7 @@
 
 ```text
 phoxy-web/
-|-- .github/assets/       Repository branding; no Actions workflows at baseline
+|-- .github/              Branding assets, Wiki workflow, and sync publisher
 |-- .vscode/             Editor settings and launch configuration
 |-- docs/
 |   |-- Wiki/            Markdown pages staged for GitHub Wiki publication
@@ -19,11 +19,11 @@ phoxy-web/
 |   |-- data/            Portfolio data and supporter types
 |   |-- layouts/         Shared HTML document shell
 |   |-- lib/support/     Server payment/database code and shared pure validation
-|   |-- pages/           Four Astro pages and five API source files
+|   |-- pages/           Six Astro pages and five API source files
 |   |-- scripts/         Browser controllers and procedural rendering
 |   |-- styles/          Global, page, and feature CSS
 |   `-- env.d.ts         Phosphor style-module declaration
-|-- tests/               Three isolated suites and two opt-in runners
+|-- tests/               Five isolated app suites, Wiki tests, two opt-in runners
 |-- AGENTS.md            Agent development instructions and Astro guide links
 |-- CLAUDE.md            Matching development instructions
 |-- astro.config.mjs     Tailwind Vite plugin and Vercel adapter

@@ -37,3 +37,9 @@ Playback can be blocked by browser policies. There is no global mute preference 
 Sources: [global CSS](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/styles/global.css), [layout](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/layouts/Layout.astro), [UI sound controller](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/scripts/uiSounds.ts), [historical audio notes](https://github.com/Haru3S/phoxy-web/blob/a9822a1/docs/ui-audio.md).
 
 Related: [Components](Components), [Testing and validation](Testing-and-Validation).
+
+## Static entrance and interaction-gated audio
+
+The index and Fox Space placeholder use entrance.css: OLED black, centered Space Grotesk heading, Inter body text, Adwaita Mono labels, and ordinary links. Desktop uses three columns; screens at 600px or below stack links. Focus outlines remain visible. These pages use no entrance-animation classes, procedural background, floating motion, or ambience.
+
+Shared UI audio waits for trusted primary pointer input, keyboard input, or native click; passive hover cannot unlock it. Preloading is permitted without playback. Authored gains remain 0.2 rollover and 0.25 release/deny. One controller per document prevents duplicate binding; synchronous/asynchronous playback failures do not block controls. See [Index and Fox Space](Index-and-Fox-Space) for deferred audio work.

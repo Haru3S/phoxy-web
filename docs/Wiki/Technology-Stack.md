@@ -10,7 +10,7 @@ The manifest requires Node.js `>=22.12.0` and uses ECMAScript modules (`"type": 
 | `stripe` | `^23.0.0` | Server Checkout and webhook SDK |
 | `@neondatabase/serverless` | `^1.2.0` | PostgreSQL access over Neon HTTP |
 | `@vercel/analytics` | `^2.0.1` | Installed analytics integration; direct layout import is unused |
-| `textmode.js` | `^0.18.0` | Procedural text rendering on links, support, and VotV visuals |
+| `textmode.js` | `^0.18.0` | Procedural text rendering on links and support visuals |
 | `qrcode-generator` | `^2.0.4` | Locally generated crypto payment QR SVG |
 | `@phosphor-icons/web` | `^2.1.2` | Regular icon font/styles |
 | Fontsource packages | `^5.3.0` | Inter Variable, Space Grotesk Variable, Adwaita Mono |

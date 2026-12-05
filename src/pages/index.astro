@@ -1,56 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-import Hero from '../components/hero/Hero.astro';
-import About from '../components/about/About.astro';
-import MainNav from '../components/navigation/MainNav.astro';
-import Projects from '../components/projects/Projects.astro';
-import Work from '../components/work/Work.astro';
-import Contact from '../components/contact/Contact.astro';
-import Interests from '../components/interests/Interests.astro';
-import Gallery from '../components/gallery/Gallery.astro';
-import Footer from '../components/footer/Footer.astro';
-
-import '../styles/index.css';
+import '../styles/entrance.css';
 ---
-
-<Layout title="Phoxy Fox">
-  <main class="home-load-enter">
-    <!-- Hero -->
-    <div class="home-load-motion">
-      <Hero />
-    </div>
-
-    <!-- Who Am I -->
-    <About />
-
-    <!-- Links / Navigation -->
-    <MainNav />
-
-    <!-- Projects -->
-    <Projects />
-
-    <!-- Work -->
-    <Work />
-
-    <!-- Contact -->
-    <section id="contact">
-      <Contact />
-    </section>
-
-    <!-- Interests -->
-    <section id="interests">
-      <Interests />
-    </section>
-
-    <!-- Gallery -->
-    <Gallery />
-
-    <!-- Footer -->
-    <Footer />
+<Layout title="Phoxy Fox" description="Phoxy Fox - About Me, Fox Space, and Support.">
+  <main class="entrance" aria-labelledby="index-title">
+    <header class="entrance-heading">
+      <p class="entrance-label">PHOXY / FOX</p>
+      <h1 id="index-title">Phoxy Fox</h1>
+    </header>
+    <nav class="entrance-nav" aria-label="Primary navigation">
+      <a href="/about">About Me</a>
+      <a href="/fs">Fox Space</a>
+      <a href="/support">Support</a>
+    </nav>
   </main>
 </Layout>
-
-<script>
-  import '../scripts/scrollEmphasis.ts';
-</script>

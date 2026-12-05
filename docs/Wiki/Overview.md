@@ -6,7 +6,9 @@ The website presents projects, creative work, interests, artwork, profile links,
 
 | Area | Current implementation |
 | --- | --- |
-| Portfolio | Static Astro homepage assembled from components and TypeScript data |
+| Index | Static `/` entrance linking About Me, Fox Space, and Support |
+| Portfolio | Static `/about` assembled from existing components and TypeScript data |
+| Fox Space | Planned community forum; static `/fs` placeholder only |
 | Profile links | Static `/links` page with grouped, sorted external links |
 | Contact | Dialog with read-only fields and an email-copy action; no message delivery API |
 | Fiat support | Server-created Stripe Checkout sessions and signed webhook persistence |

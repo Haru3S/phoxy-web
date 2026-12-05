@@ -4,7 +4,9 @@ Astro maps files under `src/pages/` to routes. The baseline has no dynamic route
 
 | Route | Source under `src/pages/` | Rendering | Behavior |
 | --- | --- | --- | --- |
-| `/` | `index.astro` | Prerendered | Hero, About, navigation, Projects, Work, Contact, Interests, Gallery, Footer |
+| `/` | `index.astro` | Prerendered | Static entrance: About Me, Fox Space, Support |
+| `/about` | `about.astro` | Prerendered | Relocated portfolio with existing components, visuals, and interactions |
+| `/fs` | `fs.astro` | Prerendered | Fox Space under-development placeholder and Home link |
 | `/links` | `links.astro` | Prerendered | Sorted external links, procedural text visual, page navigation |
 | `/support` | `support.astro` | Per request | Live supporter-board read, method panels; sends `Cache-Control: no-store` |
 | 404 fallback | `404.astro` | Prerendered `/404.html` | Custom error display, home link, glitch/audio interactions |
@@ -16,7 +18,7 @@ Astro maps files under `src/pages/` to routes. The baseline has no dynamic route
 
 ## Navigation details
 
-`MainNav.astro` links to `/#contact`, `/links`, and `/support`. `PageNav.astro` renders two supplied navigation items on the links and support pages. The footer links to Home, Links, Support, Contact, and `#top`. Homepage components expose section IDs such as `about`, `projects`, `work`, `contact`, `interests`, and `gallery`.
+The index links to `/about`, `/fs`, and `/support`, in that order. Portfolio MainNav links to `/about#contact`, `/links`, and `/`. Existing shared Home items are now About (`/about`); shared Support items are now Home (`/`). Links remains available. Dedicated donation/payment controls and callback routes retain their destinations. The 404 Home link returns to the index. Support PageNav retains Links and now About; Links PageNav has Home and About.
 
 Fiat, crypto, and TF2 are panels inside `/support`, not child routes. `supportNavigation.ts` switches `data-support-page` elements, manages focus and transitions, and adjusts scroll affordances. Browser Back is not a history of support panels.
 
@@ -26,7 +28,7 @@ Stripe returns to `/support?payment=success&session_id={CHECKOUT_SESSION_ID}` or
 
 The visitor endpoint lacks `prerender = false`. Local build output confirms that `/api/visitors` is emitted as a static route. Its `public, max-age=300` response header does not make the server run its Vercel query every five minutes. Build-time missing-token/upstream failures produce an unavailable badge artifact; hosting status/header behavior for that artifact was not verified.
 
-The homepage wraps Contact and Interests in sections whose IDs repeat IDs in the nested components. The footer's `#top` target has no explicit matching ID in the homepage source. These existing markup issues were recorded without changing functionality; do not treat this documentation as an accessibility or anchor audit pass.
+Portfolio anchors now belong to `/about`: `top`, `about`, `projects`, `work`, `contact`, `interests`, and `gallery`. The relocation removes duplicate Contact/Interests wrapper IDs and supplies a real `top` target. Old external bookmarks such as `/#contact` are not redirected; update them to `/about#contact`. No canonical link or configured public `site` origin existed; this cycle does not invent a deployment hostname.
 
 Sources: [page tree](https://github.com/Haru3S/phoxy-web/tree/a9822a1/src/pages), [navigation](https://github.com/Haru3S/phoxy-web/tree/a9822a1/src/components/navigation), [footer](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/components/footer/Footer.astro), [return verification controller](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/scripts/fiatSupport.ts).
 

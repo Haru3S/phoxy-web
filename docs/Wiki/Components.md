@@ -1,18 +1,18 @@
 # Components
 
-Astro components render HTML from frontmatter and props. Browser scripts are imported from `<script>` blocks; custom elements and framework hydration are not used. The source groups components by feature, with shared navigation, layout, and admonitions.
+Astro components render HTML from frontmatter and props. Browser scripts are imported from `<script>` blocks; the sunset visual uses a custom element, while framework hydration is not used. The source groups components by feature, with shared navigation, layout, and admonitions.
 
 | Source under `src/components/` | Responsibility and collaborators |
 | --- | --- |
 | `hero/Hero.astro` | Layered images, Scout button, scroll affordance; `hero.ts` handles movement, scrolling, random voice lines |
 | `about/About.astro` | Static introduction and animation asset |
-| `navigation/MainNav.astro` | Homepage Contact, Links, Support anchors |
+| `navigation/MainNav.astro` | Portfolio Contact, Links, Home anchors |
 | `navigation/PageNav.astro` | Two props, `first` and `second`, each with label, href, and icon |
 | `projects/Projects.astro`, `ProjectCard.astro` | Map projects to numbered rows; card receives `project` and `index` |
 | `work/Work.astro`, `WorkCard.astro` | Work reel; optional `entries` prop defaults to work data; card receives `entry` and `index` |
 | `gallery/Gallery.astro`, `GalleryItem.astro` | Sort artwork by descending date; item prop controls image, date, alt, size; edge controller adjusts transform origin |
 | `contact/Contact.astro`, `ContactMessage.astro`, `ContactVisual.astro` | Clock, offline message dialog, email copy, procedural canvases |
-| `interests/Interests.astro`, `CodecVisual.astro`, `VotVVisual.astro`, `LoveField.astro` | Data-driven lists/dialogue plus CSS reels and procedural visuals |
+| `interests/Interests.astro`, `CodecVisual.astro`, `SunsetVisual.astro`, `LoveField.astro` | Data-driven lists/dialogue plus CSS reels and procedural visuals |
 | `links/LinkCard.astro`, `LinkVisual.astro` | External anchor from a `link` prop; textmode renderer |
 | `support/SupportHome.astro` | Method picker; controls are declared directly in the template |
 | `support/FiatSupport.astro`, `CryptoSupport.astro`, `TF2Support.astro` | Stripe form, crypto instructions workflow, external trade link |
@@ -20,7 +20,7 @@ Astro components render HTML from frontmatter and props. Browser scripts are imp
 | `support/SupportVisual.astro` | Textmode koi pond driven by `supportVisual.ts` |
 | `ui/Admonition.astro` | Slotted note with optional `title` and `type`; note, tip, important, warning, caution |
 | `404/404Visual.astro` | Canvas grid with `notFoundVisual.ts`; page controller handles text/audio |
-| `footer/Footer.astro` | Navigation, signature, year evaluated when homepage is built |
+| `footer/Footer.astro` | Navigation, signature, year evaluated when portfolio is built |
 
 ## Shared contracts
 

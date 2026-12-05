@@ -1,0 +1,58 @@
+.entrance {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3rem, 9vh, 7rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: #000;
+  color: #fff;
+}
+.entrance-heading { text-align: center; }
+.entrance-label {
+  margin: 0 0 1.5rem;
+  font: 400 0.875rem/1.5 'Adwaita Mono', monospace;
+  letter-spacing: 0.12em;
+}
+.entrance h1 {
+  margin: 0;
+  font-family: 'Space Grotesk Variable', sans-serif;
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.entrance-description {
+  margin: 2rem 0 0;
+  font: 400 1rem/1.8 'Inter Variable', sans-serif;
+}
+.entrance-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 56rem);
+  border-block: 1px solid var(--color-border);
+}
+.entrance-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  padding: 1.5rem 1rem;
+  color: inherit;
+  font: 500 clamp(1.25rem, 2.5vw, 2rem)/1.2 'Space Grotesk Variable', sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+.entrance-nav a + a { border-left: 1px solid var(--color-border); }
+.entrance-nav a:hover { background: var(--color-hover); }
+.entrance-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.entrance-nav-single { grid-template-columns: 1fr; max-width: 18rem; }
+@media (max-width: 600px) {
+  .entrance-nav { grid-template-columns: 1fr; }
+  .entrance-nav a + a { border-left: 0; border-top: 1px solid var(--color-border); }
+}

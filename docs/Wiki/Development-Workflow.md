@@ -32,3 +32,7 @@ For this documentation initiative, local commits are authorized and the preferre
 Store completion reports in ignored `docs/reports/`. They are local handoff records; Wiki maintenance guidance belongs in the published page set.
 
 Sources: [AGENTS.md](https://github.com/Haru3S/phoxy-web/blob/a9822a1/AGENTS.md), [CLAUDE.md](https://github.com/Haru3S/phoxy-web/blob/a9822a1/CLAUDE.md), [scripts and dependencies](https://github.com/Haru3S/phoxy-web/blob/a9822a1/package.json). Commit standards and report placement also reflect the owner's documentation-initiative instructions.
+
+## Index and Fox Space development cycle
+
+Development version is 0.1.0-dev.1, an unfinalized prerelease selected for the new structural features; no prior release/tag procedure was found. Keep package.json and the root entries of package-lock.json aligned. Run the route regressions after building, plus all existing application suites and the Wiki validator. Owner review and manual acceptance remain open; do not create a release or push this cycle without authorization. See [Index and Fox Space](Index-and-Fox-Space).

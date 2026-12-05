@@ -1,3 +1,18 @@
+// One delegated controller per document, even if evaluated again.
+const soundDocument = document as Document & { __phoxyUiSounds?: boolean };
+if (!soundDocument.__phoxyUiSounds) {
+soundDocument.__phoxyUiSounds = true;
+let audioUnlocked = false;
+const unlockAudio = (event: Event) => {
+  if (!event.isTrusted) return;
+  if (event instanceof PointerEvent && (event.button !== 0 || !event.isPrimary)) return;
+  if (event instanceof KeyboardEvent && (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return;
+  audioUnlocked = true;
+};
+document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+document.addEventListener('keydown', unlockAudio, { capture: true });
+document.addEventListener('click', unlockAudio, { capture: true });
+
 /*
  * GLOBAL UI SOUND FEEDBACK
  *
@@ -211,15 +226,16 @@ const canUseUiSound = (
 const restartAudio = (
   audio: HTMLAudioElement
 ) => {
-  audio.pause();
-  audio.currentTime = 0;
-
-  audio
-    .play()
-    .catch(() => {});
+  if (!audioUnlocked) return;
+  try {
+    audio.pause();
+    audio.currentTime = 0;
+    void audio.play().catch(() => {});
+  } catch { /* Audio must never block a control or navigation. */ }
 };
 
 function playRollover() {
+  if (!audioUnlocked) return;
   if (!rolloverReady) {
     pendingRollover = true;
 
@@ -424,3 +440,5 @@ document.addEventListener(
   },
   { capture: true }
 );
+
+}
