@@ -1,3 +1,4 @@
+import { registerAuthoredAudio } from './audioPreferences';
 const dialog =
   document.querySelector<HTMLDialogElement>(
     '[data-contact-message]'
@@ -119,6 +120,8 @@ messageSuccessAudio.volume =
 messageSuccessAudio.src =
   messageSuccessUrl;
 
+registerAuthoredAudio(denyAudio, 0.3);
+registerAuthoredAudio(messageSuccessAudio, 0.3);
 denyAudio.load();
 
 messageSuccessAudio.load();

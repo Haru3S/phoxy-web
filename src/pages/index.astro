@@ -1,17 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import '../styles/entrance.css';
+import '../styles/indexAtmosphere.css';
+const field = Array.from({ length: 22 }, (_, row) => Array.from({ length: 110 }, (_, col) => {
+  const value = Math.abs(Math.sin(row * 311.7 + col * 127.1));
+  return value < 0.2 + row / 45 ? ['/', '|', '\\'][col % 3] : ' ';
+}).join('')).join('\n');
 ---
 <Layout title="Phoxy Fox" description="Phoxy Fox - About Me, Fox Space, and Support.">
-  <main class="entrance" aria-labelledby="index-title">
-    <header class="entrance-heading">
-      <p class="entrance-label">PHOXY / FOX</p>
-      <h1 id="index-title">Phoxy Fox</h1>
-    </header>
-    <nav class="entrance-nav" aria-label="Primary navigation">
-      <a href="/about">About Me</a>
-      <a href="/fs">Fox Space</a>
-      <a href="/support">Support</a>
+  <main class="index-place" data-index-atmosphere aria-labelledby="index-title">
+    <div class="index-field" data-index-field aria-hidden="true"><pre>{field}</pre></div>
+    <h1 id="index-title">Phoxy / Fox</h1>
+    <nav class="index-links" aria-label="Primary navigation">
+      <a href="/about"><span>About Me</span></a>
+      <a href="/fs"><span>Fox Space</span></a>
+      <a href="/support"><span>Support</span></a>
     </nav>
+    <aside class="index-controls" aria-label="Index preferences">
+      <button type="button" data-physics-toggle aria-label="Navigation physics" aria-pressed="false" title="Navigation physics"><i class="ph ph-prohibit" aria-hidden="true"></i></button>
+      <button type="button" data-audio-toggle aria-label="Audio preferences" aria-expanded="false" aria-controls="audio-preferences" title="Audio preferences"><i class="ph ph-speaker-high" aria-hidden="true"></i></button>
+    </aside>
+    <section id="audio-preferences" class="audio-preferences" data-audio-panel aria-label="Audio preferences" hidden>
+      <h2>Audio</h2>
+      <label for="interface-volume">Interface <output data-interface-output for="interface-volume">100%</output></label>
+      <input id="interface-volume" data-interface-volume type="range" min="0" max="100" value="100" />
+      <label for="ambience-volume">Ambience <output data-ambience-output for="ambience-volume">100%</output></label>
+      <input id="ambience-volume" data-ambience-volume type="range" min="0" max="100" value="100" />
+      <p class="audio-note">Wind ambience awaits an approved audio asset.</p>
+      <label><input type="checkbox" data-global-mute /> Mute all audio</label>
+      <button type="button" data-audio-reset>Reset audio to defaults</button>
+    </section>
   </main>
 </Layout>
+<script>import '../scripts/indexAtmosphere';</script>

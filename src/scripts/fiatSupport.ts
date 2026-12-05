@@ -1,3 +1,4 @@
+import { registerAuthoredAudio } from './audioPreferences';
 import {
   normalizeDisplayName,
   validateDisplayName,
@@ -55,6 +56,7 @@ function createAudio(
   audio.preload =
     'auto';
 
+  registerAuthoredAudio(audio, 1);
   return audio;
 }
 

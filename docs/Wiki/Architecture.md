@@ -40,3 +40,7 @@ Crypto uses a separate pending-order table before any contribution exists. The c
 No scheduled reconciliation worker, queue, middleware, authentication service, or migration runner is present. Operational policies described here must be distinguished from services supplied outside the repository.
 
 Sources: [Astro configuration](https://github.com/Haru3S/phoxy-web/blob/a9822a1/astro.config.mjs), [layout](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/layouts/Layout.astro), [support page](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/pages/support.astro), [crypto repository](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/lib/support/cryptoPaymentRepository.ts).
+
+## Index atmosphere and shared audio preferences
+
+Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

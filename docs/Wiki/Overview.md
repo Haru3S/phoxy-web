@@ -6,7 +6,7 @@ The website presents projects, creative work, interests, artwork, profile links,
 
 | Area | Current implementation |
 | --- | --- |
-| Index | Static `/` entrance linking About Me, Fox Space, and Support |
+| Index | Procedural dark grass-field `/` entrance with semantic About Me, Fox Space, and Support links and preference controls |
 | Portfolio | Static `/about` assembled from existing components and TypeScript data |
 | Fox Space | Planned community forum; static `/fs` placeholder only |
 | Profile links | Static `/links` page with grouped, sorted external links |

@@ -43,3 +43,7 @@ Related: [Components](Components), [Testing and validation](Testing-and-Validati
 The index and Fox Space placeholder use entrance.css: OLED black, centered Space Grotesk heading, Inter body text, Adwaita Mono labels, and ordinary links. Desktop uses three columns; screens at 600px or below stack links. Focus outlines remain visible. These pages use no entrance-animation classes, procedural background, floating motion, or ambience.
 
 Shared UI audio waits for trusted primary pointer input, keyboard input, or native click; passive hover cannot unlock it. Preloading is permitted without playback. Authored gains remain 0.2 rollover and 0.25 release/deny. One controller per document prevents duplicate binding; synchronous/asynchronous playback failures do not block controls. See [Index and Fox Space](Index-and-Fox-Space) for deferred audio work.
+
+## Index atmosphere and shared audio preferences
+
+Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

@@ -4,7 +4,7 @@ Astro maps files under `src/pages/` to routes. The baseline has no dynamic route
 
 | Route | Source under `src/pages/` | Rendering | Behavior |
 | --- | --- | --- | --- |
-| `/` | `index.astro` | Prerendered | Static entrance: About Me, Fox Space, Support |
+| `/` | `index.astro` | Prerendered | Index atmosphere with semantic About Me, Fox Space, Support navigation and static fallback |
 | `/about` | `about.astro` | Prerendered | Relocated portfolio with existing components, visuals, and interactions |
 | `/fs` | `fs.astro` | Prerendered | Fox Space under-development placeholder and Home link |
 | `/links` | `links.astro` | Prerendered | Sorted external links, procedural text visual, page navigation |

@@ -66,3 +66,7 @@ Wiki navigation, sidebar coverage, repository references, examples, secret patte
 Sources: [tests](https://github.com/Haru3S/phoxy-web/tree/a9822a1/tests), [manifest](https://github.com/Haru3S/phoxy-web/blob/a9822a1/package.json), [historical audio measurements](https://github.com/Haru3S/phoxy-web/blob/a9822a1/docs/ui-audio.md).
 
 Related: [Getting started](Getting-Started), [Wiki maintenance](Wiki-Maintenance), [Troubleshooting](Troubleshooting).
+
+## Index atmosphere and shared audio preferences
+
+Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

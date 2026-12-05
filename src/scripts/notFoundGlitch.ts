@@ -1,3 +1,4 @@
+import { registerAuthoredAudio } from './audioPreferences';
 /*
  * ERROR INTERACTION
  *
@@ -42,6 +43,7 @@ errorAudio.volume =
 errorAudio.src =
   errorSoundUrl;
 
+registerAuthoredAudio(errorAudio, 0.3);
 errorAudio.load();
 
 
@@ -70,6 +72,7 @@ sourceboxAudio.loop =
 sourceboxAudio.src =
   musicUrl;
 
+registerAuthoredAudio(sourceboxAudio, 0.16);
 sourceboxAudio.load();
 
 let musicStarted =

@@ -27,7 +27,7 @@ const supportNavigation = [
   { href: '/', label: 'Home', icon: 'house' },
 ];
 
-test('built static entrance and FS provide ordinary ordered links without procedural visuals', async () => {
+test('index atmosphere preserves semantic links and FS stays static', async () => {
   const index = await built('/');
   assert.deepEqual(anchors(index), [
     { href: '/about', label: 'About Me' }, { href: '/fs', label: 'Fox Space' }, { href: '/support', label: 'Support' },
@@ -35,11 +35,16 @@ test('built static entrance and FS provide ordinary ordered links without proced
   const fs = await built('/fs');
   assert.match(fs, /Under development/);
   assert.deepEqual(anchors(fs), [{ href: '/', label: 'Home' }]);
-  for (const html of [index, fs]) {
+  assert.match(index, /Phoxy \/ Fox/);
+  assert.doesNotMatch(index, /<h1[^>]*>Phoxy Fox<\/h1>/);
+  assert.match(index, /data-physics-toggle/);
+  assert.match(index, /data-audio-panel/);
+  assert.match(index, /data-index-field/);
+  for (const html of [fs]) {
     assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ''), /<canvas|<form|class="[^"]*(?:load-enter|visual-enter)|data-textmode|<audio/i);
     assert.match(html, /<h1\b/);
   }
-  const css = await source('src/styles/entrance.css');
+  const css = await source('src/styles/indexAtmosphere.css');
   assert.match(css, /:focus-visible/);
   assert.match(css, /max-width: 600px/);
   assert.doesNotMatch(css, /animation:|transition:|@keyframes/);

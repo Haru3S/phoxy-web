@@ -33,3 +33,7 @@ The custom 404 supplies a home link, a procedural rotating grid, text corruption
 Sources: [portfolio](https://github.com/Haru3S/phoxy-web/blob/main/src/pages/about.astro), [browser controllers](https://github.com/Haru3S/phoxy-web/tree/a9822a1/src/scripts), [work reel](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/components/work/Work.astro), [supporter display](https://github.com/Haru3S/phoxy-web/blob/a9822a1/src/components/support/SupporterDisplay.astro).
 
 Related: [Pages and routing](Pages-and-Routing), [Design system](Design-System), [Data management](Data-Management).
+
+## Index atmosphere and shared audio preferences
+
+Version 1.1.0 was accepted by the owner. The open 1.2.0 cycle supersedes the static index presentation and deferred audio-preference descriptions above. See [Index atmosphere](Index-Atmosphere) for the current field, physics, controls, asset status, lifecycle, validation commands, and fallbacks. Existing portfolio and support behavior remain unchanged apart from authored-gain audio preference integration.

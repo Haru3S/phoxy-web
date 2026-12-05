@@ -1,3 +1,4 @@
+import { registerAuthoredAudio } from './audioPreferences';
 // One delegated controller per document, even if evaluated again.
 const soundDocument = document as Document & { __phoxyUiSounds?: boolean };
 if (!soundDocument.__phoxyUiSounds) {
@@ -74,6 +75,9 @@ denyAudio.preload = 'auto';
 denyAudio.volume = 0.25;
 denyAudio.src = denyUrl;
 
+registerAuthoredAudio(rolloverAudio, 0.2);
+registerAuthoredAudio(releaseAudio, 0.25);
+registerAuthoredAudio(denyAudio, 0.25);
 rolloverAudio.load();
 releaseAudio.load();
 denyAudio.load();

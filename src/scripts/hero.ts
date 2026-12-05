@@ -1,3 +1,4 @@
+import { registerAuthoredAudio } from './audioPreferences';
 /*
  * HERO
  *
@@ -444,6 +445,7 @@ const playRandomScoutLine =
     currentAudio.volume =
       SCOUT_VOLUME;
 
+    registerAuthoredAudio(currentAudio, SCOUT_VOLUME);
     currentAudio
       .play()
       .catch(

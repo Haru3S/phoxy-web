@@ -1,6 +1,6 @@
 # Index and Fox Space foundation
 
-Development version `1.1.0` establishes the route hierarchy. This cycle is open for owner review and manual acceptance; it is not a finalized release.
+The owner accepted version `1.1.0`. This page retains the structural-cycle record. The index presentation is superseded by [Index atmosphere](Index-Atmosphere), the open `1.2.0` cycle; the accepted routes and navigation remain unchanged.
 
 | Route | Purpose |
 | --- | --- |
