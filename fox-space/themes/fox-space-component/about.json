@@ -1,4 +1,12 @@
 {
   "name": "fox-space-component development",
-  "component": true
+  "component": true,
+  "theme_version": "1.4.1",
+  "assets": {
+    "fs-heading": "assets/fs-heading.woff2",
+    "fs-body": "assets/fs-body.woff2",
+    "fs-mono": "assets/fs-mono.woff2",
+    "fs-textmode": "assets/fs-textmode.js",
+    "icons-sprite": "assets/icons.svg"
+  }
 }

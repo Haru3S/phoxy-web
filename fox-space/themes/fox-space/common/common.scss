@@ -1,4 +1,29 @@
-/* Forum-only development theme; asset families require local font installation. */
-:root { --font-family: "Space Grotesk Variable", sans-serif; }
-.cooked { font-family: "Inter Variable", sans-serif; }
-code, pre { font-family: "Adwaita Mono", monospace; }
+:root {
+  color-scheme: dark;
+  --fs-bg: #000000;
+  --fs-surface: #141414;
+  --fs-raised: #242424;
+  --fs-floating: #242424;
+  --fs-fg: #FFFFFF;
+  --fs-secondary: #B8B8B8;
+  --fs-muted: #B8B8B8;
+  --fs-disabled: #B8B8B8;
+  --fs-boundary: #858585;
+  --fs-separator: #292929;
+  --fs-strong: #B8B8B8;
+  --fs-accent: #FF7800;
+  --fs-accent-ink: #000000;
+  --fs-accent-secondary: #FF92C2;
+  --fs-link: #FF7800;
+  --fs-focus: #FF7800;
+  --fs-hover: #141414;
+  --fs-pressed: #242424;
+  --fs-selected: #242424;
+  --fs-success: #9EDC9A;
+  --fs-info: #9ACDFF;
+  --fs-warning: #FFD378;
+  --fs-error: #FF9494;
+  --fs-code-bg: #141414;
+  --fs-code-fg: #FFFFFF;
+  --fs-art-bg: #000000;
+}

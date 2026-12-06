@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Obsidian",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Obsidian": {
+      "primary": "F2E9FF",
+      "secondary": "100C17",
+      "tertiary": "AC65FF",
+      "quaternary": "AC65FF",
+      "header_background": "100C17",
+      "header_primary": "F2E9FF",
+      "highlight": "AC65FF",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "342443",
+      "hover": "21152E"
+    }
+  }
+}

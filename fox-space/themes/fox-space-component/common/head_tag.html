@@ -1,0 +1,11 @@
+<script>
+  try {
+    const value = JSON.parse(localStorage.getItem("fox-space.visual.v1"));
+    const choices = { density: ["compact", "standard", "cozy"], motion: ["standard", "reduced"], art: ["on", "off"] };
+    for (const name of Object.keys(choices)) {
+      if (choices[name].includes(value?.[name])) {
+        document.documentElement.setAttribute("data-fs-" + name, value[name]);
+      }
+    }
+  } catch {}
+</script>

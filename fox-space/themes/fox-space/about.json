@@ -1,4 +1,21 @@
 {
-  "name": "fox-space development",
-  "component": false
+  "name": "Fox Space \u2014 OLED Tangerine",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "OLED Tangerine": {
+      "primary": "FFFFFF",
+      "secondary": "000000",
+      "tertiary": "FF7800",
+      "quaternary": "FF7800",
+      "header_background": "000000",
+      "header_primary": "FFFFFF",
+      "highlight": "FF7800",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "242424",
+      "hover": "141414"
+    }
+  }
 }

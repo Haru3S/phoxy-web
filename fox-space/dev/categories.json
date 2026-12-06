@@ -1,0 +1,15 @@
+[
+  {"name":"Official","parent":null,"color":"808080","description":""},
+  {"name":"Announcements","parent":"Official","color":"FFB800","description":"Official Updates"},
+  {"name":"Rules & Guidelines","parent":"Official","color":"AAAAAA","description":"Teh Epic Guidelines"},
+  {"name":"Community","parent":null,"color":"808080","description":""},
+  {"name":"Commons","parent":"Community","color":"FF7800","description":"General Conversation"},
+  {"name":"Introductions","parent":"Community","color":"55B99A","description":"Highly recommended for new users and existing members to chat."},
+  {"name":"Transgender","parent":"Community","color":"F28FB9","description":"Discuss anything trans. Means anything!"},
+  {"name":"Workshop","parent":"Community","color":"C044FF","description":"Share creative works and projects!"},
+  {"name":"Fumes","parent":"Community","color":"FF6252","description":"Pretty much a vent channel."},
+  {"name":"YAR","parent":"Community","color":"8795E8","description":"Anybody can Yap and Receive."},
+  {"name":"After Hours","parent":null,"color":"FF327D","description":"","admins_only":true},
+  {"name":"Fox Space","parent":null,"color":"808080","description":""},
+  {"name":"Feedback","parent":"Fox Space","color":"72B9DC","description":"Straightfoward Title"}
+]

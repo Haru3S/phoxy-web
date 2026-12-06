@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Terracotta",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Terracotta": {
+      "primary": "402B25",
+      "secondary": "F5E9DF",
+      "tertiary": "A53F29",
+      "quaternary": "A53F29",
+      "header_background": "F5E9DF",
+      "header_primary": "402B25",
+      "highlight": "A53F29",
+      "danger": "8A1420",
+      "success": "1E5023",
+      "love": "9D2057",
+      "selected": "DCC0AD",
+      "hover": "EAD7C9"
+    }
+  }
+}

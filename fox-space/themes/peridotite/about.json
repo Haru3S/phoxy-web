@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Peridotite",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Peridotite": {
+      "primary": "EDF2DF",
+      "secondary": "10130C",
+      "tertiary": "B4F000",
+      "quaternary": "B4F000",
+      "header_background": "10130C",
+      "header_primary": "EDF2DF",
+      "highlight": "B4F000",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "303B24",
+      "hover": "1C2215"
+    }
+  }
+}

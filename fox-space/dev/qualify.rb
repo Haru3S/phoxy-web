@@ -36,7 +36,7 @@ unless post.topic.posts.where(post_number: 2).exists?
   creator.create
   raise creator.errors.full_messages.join(", ") if creator.errors.present?
 end
-main = Theme.find_by(name: "fox-space development")
+main = previous["theme_id"] ? Theme.find(previous.fetch("theme_id")) : Theme.find_by(name: "fox-space development")
 main = RemoteTheme.import_theme_from_directory("/fs-themes/fox-space", theme_id: main&.id)
 component = Theme.find_by(name: "fox-space-component development")
 component = RemoteTheme.import_theme_from_directory("/fs-themes/fox-space-component", theme_id: component&.id)

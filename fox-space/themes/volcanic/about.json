@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Volcanic",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Volcanic": {
+      "primary": "E2E2E2",
+      "secondary": "080808",
+      "tertiary": "FF4930",
+      "quaternary": "FF4930",
+      "header_background": "080808",
+      "header_primary": "E2E2E2",
+      "highlight": "FF4930",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "303030",
+      "hover": "181818"
+    }
+  }
+}

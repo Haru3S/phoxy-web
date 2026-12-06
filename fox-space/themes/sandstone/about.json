@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Sandstone",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Sandstone": {
+      "primary": "302C24",
+      "secondary": "EDE6D7",
+      "tertiary": "80502F",
+      "quaternary": "80502F",
+      "header_background": "EDE6D7",
+      "header_primary": "302C24",
+      "highlight": "80502F",
+      "danger": "8A1420",
+      "success": "1E5023",
+      "love": "9D2057",
+      "selected": "D2C3A8",
+      "hover": "E0D5C1"
+    }
+  }
+}
