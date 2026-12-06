@@ -20,3 +20,14 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Fox Space
+
+Fox Space is the native Discourse application under `fox-space/`, separate from Astro.
+For Fox Space work, use the applicable repository-local skills in `.agents/skills/`:
+`fox-space-development` for runtime/platform work, `fox-space-theming` for frontend design,
+and `fox-space-qualification` for validation and review evidence. Ordinary Astro tasks do
+not require these skills. Start with `fox-space/DEVELOPMENT.md` and the current owner scope.
+Preserve existing work, content, administrator identity, themes and development isolation.
+Do not infer configuration changes, external installation, publication or milestone
+progression from a research, documentation or validation task.
