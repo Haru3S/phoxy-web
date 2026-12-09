@@ -62,7 +62,12 @@ The audio disclosure provides independent interface and ambience volume, global 
 
 Preferences persist under `phoxy.audio.v1`, synchronize across routes and tabs, tolerate unavailable or malformed storage, and update registered players through weak references. At 100%, existing authored gains remain unchanged. Playback still requires trusted interaction; browser playback failures remain nonfatal.
 
-There is **no approved wind asset**. `WIND_ASSET = null` allocates no wind player. Before enabling it, obtain owner approval for the file, redistribution permission, loop boundaries, and authored gain. The provisional wind gain is 0.15 pending listening review. Optional wind playback pauses while hidden and releases media resources on exit. Missing-asset diagnostics belong in development output, not the public settings panel.
+The owner-supplied `public/audio/ambience/wind.webm` loops on the homepage through the
+existing ambience bus, with authored gain 0.15. It is a local 48 kHz stereo Opus
+recording, approximately 193.294 seconds, copied unchanged. Playback starts only after
+trusted interaction, fades with ambience/mute changes, pauses while hidden and releases
+media resources on exit. Audio remains independent of navigation wind and reduced-motion
+settings; there is no audio-envelope modulation of grass yet.
 
 ## Page transitions and asset loading
 

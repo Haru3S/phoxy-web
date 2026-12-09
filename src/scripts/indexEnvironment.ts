@@ -25,7 +25,11 @@ export function physicsEnabled(saved: string | null, reduced: boolean) {
 const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
 export const MAX_PARTICLES = 36;
 export type Particle = { x: number; y: number; vx: number; vy: number; depth: number; age: number; life: number; seed: number; cycle: number };
-export type Environment = { time: number; cursor: number; target: number; particles: Particle[] };
+export type Environment = { time: number; cursor: number; target: number; gustStrength: number; particles: Particle[] };
+// An optional future audio envelope can modulate this scalar, not individual blades.
+export function setGustStrength(state: Environment, strength: number) {
+  state.gustStrength = Number.isFinite(strength) ? clamp(strength, 0, 2) : 1;
+}
 
 export function hash(x: number, y = 0) {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -57,7 +61,7 @@ export function createEnvironment(): Environment {
     p.age = hash(seed, 17) * p.life;
     return p;
   });
-  return { time: 0, cursor: 0, target: 0, particles };
+  return { time: 0, cursor: 0, target: 0, gustStrength: 1, particles };
 }
 
 export function stepEnvironment(state: Environment, elapsed: number) {

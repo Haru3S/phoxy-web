@@ -8,7 +8,7 @@ Paths below are relative to `src/`.
 
 | Surface | Implementation | Rendering and interaction |
 | --- | --- | --- |
-| Index (`/`) | `scripts/indexField.ts`, `indexLandscape.ts`, `indexEnvironment.ts`, `indexAtmosphere.ts` | `textmode.js` field and particles; shared cursor wind also drives bounded movement of separate HTML navigation surfaces |
+| Index (`/`) | `scripts/indexField.ts`, `indexLandscape.ts`, `indexEnvironment.ts`, `indexAtmosphere.ts` | Instanced WebGL2 grass on seeded Perlin terrain, converted through Textmode.js/UrsaFont; shared wind, particles and bounded HTML navigation motion |
 | Links (`/links`) | `components/links/LinkVisual.astro`, `scripts/linkVisual.ts` | `textmode.js` procedural torus; projected depth cells, light-to-glyph mapping, and smoothed pointer distortion |
 | Support (`/support`) | `components/support/SupportVisual.astro`, `scripts/supportVisual.ts` | `textmode.js` procedural water, fish, and bounded pointer ripples |
 | Contact (`/about`) | `components/contact/ContactVisual.astro`, `scripts/contactVisual.ts` | Native Canvas 2D character streams and procedural pipe animation |
@@ -44,7 +44,32 @@ Keep navigation and form controls in semantic HTML, independently usable when de
 
 The index hides its canvas until a valid frame exists. Unsupported rendering, context loss, and no JavaScript leave a black background with working links. Reduced motion disables its navigation physics and continuous simulation while retaining a genuine static frame where supported. Other effects have their own fallback behavior; do not claim a site-wide black fallback or comprehensive reduced-motion certification.
 
-Audio playback and preferences are separate from decorative rendering. See [Design system](Design-System) for trusted-input activation, authored gains, storage, mute, and the outstanding optional wind asset.
+Audio playback and preferences are separate from decorative rendering. See [Design system](Design-System) for trusted-input activation, authored gains, storage, mute, and the owner-supplied looping wind recording.
+
+## Index grassland pipeline
+
+The homepage uses `grassGeometry.ts` for seeded multi-octave gradient Perlin terrain,
+regional density/height patches and terrain-anchored instance data. `grassScene.ts`
+owns native WebGL2 buffers/programs and three stochastic, overlapping grass detail
+levels. `grassShaders.ts` bends subdivided, tapered blades in world space: stationary
+roots, quadratic tip weighting, directional wind, traveling Perlin gusts, turbulence
+and per-instance stiffness/phase. Geometry is uploaded once, not rebuilt each frame.
+
+A bounded offscreen canvas renders 3D first. `indexField.ts` supplies that canvas to
+Textmode 0.18.0's public `createTexture`/`image` APIs. `landscapeConversion.ts` registers
+a material-shader conversion using local contrast and edge orientation plus luminance,
+with the package's bundled UrsaFont and glyph atlas. Conversion stays on the GPU API
+path without JavaScript pixel readback. The installed version uses four MRT outputs,
+including state payload; requalify that contract before upgrading Textmode. Standard
+brightness conversion remains a fallback if the custom shader is unavailable.
+
+The existing cursor wind, particles, navigation springs, audio disclosure, page
+transitions and native focus/touch controls remain. `setGustStrength` exposes a bounded
+continuous scalar for future audio-envelope modulation; no analyser or direct
+per-blade audio deformation is implemented. Reduced motion renders a static scene;
+hidden pages pause. Context loss, setup timeout and page exit dispose both stages,
+textures and listeners, leaving the functional black-background HTML fallback.
+See [the implementation reference](../index-grassland.md) for budgets and qualification.
 
 ## Validation
 

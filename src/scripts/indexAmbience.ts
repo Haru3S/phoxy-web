@@ -1,10 +1,10 @@
 import { getAudioPreferences, mixedGain, subscribeAudioPreferences } from './audioPreferences';
 
-// Deliberately absent until the owner approves an asset and its authored gain.
-export const WIND_ASSET: string | null = null;
+// Owner-supplied recording, served locally and unlocked by a trusted interaction.
+export const WIND_ASSET: string | null = '/audio/ambience/wind.webm';
 export const WIND_AUTHORED_GAIN = 0.15;
 export function startIndexAmbience(signal: AbortSignal, asset: string | null = WIND_ASSET) {
-  if (!asset) return;
+  if (signal.aborted || !asset) return;
   let unlocked = false;
   const audio = new Audio(asset);
   audio.loop = true;
@@ -16,7 +16,7 @@ export function startIndexAmbience(signal: AbortSignal, asset: string | null = W
     frame = 0;
     if (disposed || document.hidden) return;
     const target = mixedGain(WIND_AUTHORED_GAIN, 'ambience', getAudioPreferences());
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    const dt = last ? Math.min((now - last) / 1000, 0.25) : 0;
     last = now;
     audio.volume += Math.sign(target - audio.volume) * Math.min(Math.abs(target - audio.volume), dt * 0.12);
     if (target === 0 && audio.volume === 0) audio.pause();
