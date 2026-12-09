@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 const compiled = await build({ stdin: { contents: `
   export * from './src/scripts/indexEnvironment';
   export * from './src/scripts/indexLandscape';
+  export * from './src/scripts/grassGeometry';
   export * from './src/scripts/audioPreferences';
   export * from './src/scripts/indexAmbience';
 `, resolveDir: process.cwd() }, bundle: true, write: false, format: 'iife', globalName: 'api', platform: 'browser' });
@@ -102,25 +103,27 @@ test('particle state is deterministic, bounded, reused and follows shared wind w
   const bounded=api.createEnvironment();api.stepEnvironment(bounded,1000);assert.equal(bounded.time,0.05);
 });
 
-test('landscape caches deterministic clustered depth and maintains bounded proportional buffers', () => {
+test('seeded terrain anchors grass roots and blends bounded detail over distance', () => {
   const {api}=harness();
-  const blades=api.createLandscape(240,100);
-  assert.deepEqual(blades,api.createLandscape(240,100));
-  assert(blades.length>2000 && blades.length<=api.MAX_BLADES);
-  assert(blades.some(p=>p.depth<0.2) && blades.some(p=>p.depth>0.9));
-  assert(blades.some(p=>p.x%1!==0));
-  const near=blades.filter(p=>p.depth>0.8),far=blades.filter(p=>p.depth<0.2);
-  const average=items=>items.reduce((s,p)=>s+p.brightness,0)/items.length;
-  assert(average(near)>average(far)*4);
-  assert(Math.abs(api.noise(1,2)-api.noise(1.001,2))<0.01);
-  assert(Math.abs(api.fbm(2,3)-api.fbm(2,3.001))<0.01);
+  const geometry=api.createGrassGeometry();
+  assert.deepEqual(geometry,api.createGrassGeometry());
+  assert(geometry.count>5000 && geometry.count<=api.MAX_GRASS);
+  assert(geometry.grass.every(batch=>batch.length>0));
+  for(const batch of geometry.grass)for(let i=0;i<batch.length;i+=8){
+    const [x,y,z,height,width,angle,stiffness]=batch.slice(i,i+8);
+    assert(Math.abs(y-(api.terrainHeight(x,z)-0.025))<0.00001);
+    assert(height>=0 && height<2 && width>0 && width<0.12 && stiffness>0);
+    assert(Number.isFinite(angle));
+  }
+  assert(Math.abs(api.perlin(1.9,3.2)-api.perlin(1.901,3.2))<0.01);
+  const env=api.createEnvironment();api.setGustStrength(env,0.4);assert.equal(env.gustStrength,0.4);
+  api.setGustStrength(env,99);assert.equal(env.gustStrength,2);
+  api.setGustStrength(env,NaN);assert.equal(env.gustStrength,1);
   for(const [w,h] of [[1920,1080],[390,844],[844,390],[3840,2160],[800,1600],[5120,1440],[320,568]]) {
     const size=api.fieldSize(w,h);assert(size.width<=1400 && size.height<=900);
     assert(size.displayWidth>w && size.displayHeight>h);
     assert.equal(size.width%11,0);assert.equal(size.height%11,0);
     assert(Math.abs(size.displayWidth/size.width-size.displayHeight/size.height)<1e-10);
-    for(let d=0.01;d<0.99;d+=0.01) assert(api.distanceFade(d+0.001)>api.distanceFade(d));
-    assert(api.distanceFade(0.001)<0.001);
     const actual=api.fieldSize(w,h,7,13);
     assert.equal(actual.width%7,0);assert.equal(actual.height%13,0);
     assert(actual.width<=1400 && actual.height<=900);
@@ -151,12 +154,12 @@ test('malformed or unavailable storage uses safe defaults and never blocks setti
   assert.equal(api.getAudioPreferences().interface,0.2);
 });
 
-test('absent wind asset allocates nothing; supplied test asset is gated, faded and cleaned up', async () => {
+test('owner wind recording loops after trusted activation, fades and releases on exit', async () => {
   const h=harness(), abort=new AbortController();
-  assert.equal(h.api.WIND_ASSET,null);
-  h.api.startIndexAmbience(abort.signal); assert.equal(h.players.length,0);
-  h.api.startIndexAmbience(abort.signal,'synthetic-approved-test.ogg');
-  const audio=h.players[0]; assert.equal(audio.plays,0); assert.equal(audio.volume,0);
+  assert.equal(h.api.WIND_ASSET,'/audio/ambience/wind.webm');
+  h.api.startIndexAmbience(abort.signal,null); assert.equal(h.players.length,0);
+  h.api.startIndexAmbience(abort.signal);
+  const audio=h.players[0]; assert.equal(audio.loop,true); assert.equal(audio.plays,0); assert.equal(audio.volume,0);
   h.document.emit('pointerover',{isTrusted:true}); h.document.emit('click',{isTrusted:false}); assert.equal(audio.plays,0);
   h.document.emit('click',{isTrusted:true}); h.document.emit('click',{isTrusted:true}); assert.equal(audio.plays,1);
   await Promise.resolve();
@@ -236,25 +239,34 @@ test('index controller has one frame loop, persists toggle, resets reduced motio
 test('Textmode field stops in hidden/reduced modes, stays black until drawn, and destroys resources', async () => {
   const bundle=await build({entryPoints:['src/scripts/indexField.ts'],bundle:true,write:false,format:'iife',globalName:'fieldApi',platform:'browser',
     plugins:[{name:'isolated-textmode',setup(b){b.onResolve({filter:/^textmode.js$/},()=>({path:'textmode',namespace:'test'}));
-      b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:'export const textmode = {create: () => globalThis.fakeRenderer}'}));}}]});
+      b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:'export const textmode = {create: () => globalThis.fakeRenderer}'}));
+      b.onResolve({filter:/^\.\/grassScene$/},()=>({path:'scene',namespace:'scene'}));
+      b.onLoad({filter:/.*/,namespace:'scene'},()=>({contents:'export const createGrassScene = () => globalThis.fakeScene'}));
+      b.onResolve({filter:/^\.\/landscapeConversion$/},()=>({path:'conversion',namespace:'conversion'}));
+      b.onLoad({filter:/.*/,namespace:'conversion'},()=>({contents:'export const installLandscapeConversion = async () => () => {}'}));}}]});
   const h=harness(),Target=h.document.constructor,media=Object.assign(new Target(),{matches:false});let draws=0,destroyed=0,stops=0,disconnected=0,redraws=0,loops=0,removed=0,resizeCallback;const sizes=[];
   const canvas=Object.assign(new Target(),{style:{},setAttribute(){},remove(){removed++;}});
-  const fakeRenderer={canvas,grid:{cols:4,rows:4},frameRate(){},draw(fn){this.fn=fn;},setup(fn){fn();return Promise.resolve();},
+  const fakeRenderer={canvas,grid:{cols:4,rows:4},frameRate(){},draw(fn){this.fn=fn;},postDraw(fn){this.post=fn;},setup(fn){this.pending=fn();return Promise.resolve();},
     background(){draws++;},push(){},translate(){},char(){},charColor(){},cellColor(){},point(){},pop(){},
-    noLoop(){stops++;},loop(){loops++;},redraw(){redraws++;},resizeCanvas(w,h){sizes.push([w,h]);},destroy(){destroyed++;}};
+    createTexture(){const texture={characters(){return this;},cellColorMode(){return this;},cellColor(){return this;},conversionMode(){return this;},dispose(){}};return texture;},image(){},noLoop(){stops++;},loop(){loops++;},redraw(){redraws++;},resizeCanvas(w,h){sizes.push([w,h]);},destroy(){destroyed++;}};
   const container={dataset:{},clientWidth:1920,clientHeight:500,appendChild(){},removeAttribute(){delete this.dataset.ready;}};
-  const context={...h,AbortController,fakeRenderer,matchMedia:()=>media,ResizeObserver:class{constructor(fn){resizeCallback=fn;}observe(){}disconnect(){disconnected++;}}};
+  h.document.createElement=()=>canvas;
+  const fakeScene={canvas:new Target(),count:100,resize(){},draw(){},dispose(){}};
+  const context={...h,AbortController,fakeRenderer,fakeScene,setTimeout,clearTimeout,matchMedia:()=>media,ResizeObserver:class{constructor(fn){resizeCallback=fn;}observe(){}disconnect(){disconnected++;}}};
   runInNewContext(bundle.outputFiles[0].text,context);
   const abort=new AbortController();context.fieldApi.mountField(container,h.api.createEnvironment(),abort.signal);
-  assert.equal(container.dataset.ready,undefined);fakeRenderer.fn();assert.equal(container.dataset.ready,'true');
+  await fakeRenderer.pending;
+  assert.equal(container.dataset.ready,undefined);fakeRenderer.fn();fakeRenderer.post();assert.equal(container.dataset.ready,'true');
   h.document.hidden=true;h.document.emit('visibilitychange');fakeRenderer.fn();assert.equal(draws,1);assert(stops>0);
   h.document.hidden=false; media.matches=true;media.emit('change');assert(redraws>0);
-  const loopsBefore=loops; resizeCallback();assert.equal(loops,loopsBefore);assert.equal(sizes.length,2);
+  const loopsBefore=loops; resizeCallback();assert.equal(loops,loopsBefore);assert.equal(sizes.length,0);
+  container.clientWidth=900;resizeCallback();assert.equal(sizes.length,1);
   assert(sizes[0][0]<=1400 && sizes[0][1]<=900);
   canvas.emit('webglcontextlost',{preventDefault(){}});
   assert.equal(destroyed,1);assert.equal(disconnected,1);assert.equal(removed,1);assert.equal(container.dataset.ready,undefined);
   abort.abort();assert.equal(destroyed,1);
   context.fieldApi.mountField(container,h.api.createEnvironment(),new AbortController().signal);
+  await fakeRenderer.pending;
   fakeRenderer.background=()=>{throw Error('failed frame');};fakeRenderer.fn();
   assert.equal(container.dataset.ready,undefined);assert.equal(destroyed,2);
 });
