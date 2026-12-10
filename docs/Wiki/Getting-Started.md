@@ -23,7 +23,7 @@ These invoke `astro dev --background`, `astro dev status`, `astro dev logs`, and
 
 ## Configure only the services needed
 
-The index, Fox Space placeholder, portfolio, and links page use repository data and assets. They do not need payment credentials. The support page can render without a database, showing its unavailable-board state; actual payment operations require the corresponding server configuration. See [Configuration](Configuration) for all variable names and safe placeholders.
+The index, legacy `/fs` placeholder, portfolio, and links page use repository data and assets. Active website setup does not require Discourse services; do not start the retired Fox Space runtime for desktop setup. They do not need payment credentials. The support page can render without a database, showing its unavailable-board state; actual payment operations require the corresponding server configuration. See [Configuration](Configuration) for all variable names and safe placeholders.
 
 Environment files are ignored, but never assume an existing local file is a disposable test configuration. Do not copy production credentials into a browser bundle, test fixture, Wiki page, or command transcript. Keep crypto disabled until a separate sandbox setup has been validated.
 

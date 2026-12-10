@@ -70,5 +70,6 @@ context and checks native looping, mute, motion changes, mobile reflow, instanci
 no per-frame buffer uploads and context-loss disposal. It deletes its owned temporary
 profile after closing the browser. Missing browser support is not a test pass.
 
-Fox Space's Discourse artwork, themes, configuration and uncommitted research are
-separate from this homepage implementation.
+Fox Space's retired Discourse artwork, themes, configuration and research remain on
+`feature/fox-space`, separate from this homepage implementation. Foxtrot's hosted Stoat
+community introduces no new homepage renderer or infrastructure here.

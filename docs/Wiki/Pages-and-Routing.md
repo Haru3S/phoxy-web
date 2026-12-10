@@ -6,7 +6,7 @@ Astro maps files under `src/pages/` to routes. The baseline has no dynamic route
 | --- | --- | --- | --- |
 | `/` | `index.astro` | Prerendered | Index atmosphere with semantic About Me, Fox Space, Support navigation and pure-black rendering fallback |
 | `/about` | `about.astro` | Prerendered | Relocated portfolio with existing components, visuals, and interactions |
-| `/fs` | `fs.astro` | Prerendered | Fox Space under-development placeholder and Home link |
+| `/fs` | `fs.astro` | Prerendered | Legacy Fox Space placeholder and Home link; Foxtrot's hosted community is not integrated |
 | `/links` | `links.astro` | Prerendered | Sorted external links, procedural text visual, page navigation |
 | `/support` | `support.astro` | Per request | Live supporter-board read, method panels; sends `Cache-Control: no-store` |
 | 404 fallback | `404.astro` | Prerendered `/404.html` | Custom error display, home link, glitch/audio interactions |

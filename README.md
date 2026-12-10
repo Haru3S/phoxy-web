@@ -37,6 +37,14 @@
 
 This website gives me control over its appearance and experience, with support options using Stripe, NOWPayments, and Steam trade offers.
 
+Fox Space's Discourse development is retired. Its final implementation and history are
+preserved on `feature/fox-space` and must not be merged into production. Foxtrot replaces
+it as a private community on hosted Stoat; no Stoat fork, self-hosting or Foxtrot
+implementation is planned in this repository maintenance. Active website work continues
+on `main`, including the homepage grassland and looping wind. The legacy `/fs` placeholder
+remains until a separately requested website update. Ignored local reports and runtime
+data do not transfer through Git.
+
 ## 📖 Documentation
 
 The [website documentation](docs/Wiki/Home.md) covers the current architecture, features, APIs, configuration, security limitations, and development workflows. The pages in `docs/Wiki/` are staged for GitHub Wiki publication and use Wiki page links. See [Wiki maintenance](docs/Wiki/Wiki-Maintenance.md) for navigation, validation, and transfer instructions.

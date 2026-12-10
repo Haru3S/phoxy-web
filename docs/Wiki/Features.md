@@ -4,7 +4,7 @@ This inventory describes source behavior, not live service availability. Payment
 
 ## Portfolio and creative work
 
-The static index provides About Me, Fox Space, and Support navigation. Fox Space is an under-development placeholder; the portfolio at `/about` composes the existing independent sections. `hero.ts` controls layered image movement, the down-scroll action, and a random Scout voice-line button. Projects render numbered rows from `src/data/projects.ts`. Work entries come from `src/data/work.ts`; five copies form a draggable, looping horizontal reel with arrow pushes and inertia, implemented inside `Work.astro`.
+The static index provides About Me, Fox Space, and Support navigation. The Fox Space label and `/fs` page are legacy placeholders after the move to Foxtrot, a private community on hosted Stoat; no Foxtrot integration is implemented. The portfolio at `/about` composes the existing independent sections. `hero.ts` controls layered image movement, the down-scroll action, and a random Scout voice-line button. Projects render numbered rows from `src/data/projects.ts`. Work entries come from `src/data/work.ts`; five copies form a draggable, looping horizontal reel with arrow pushes and inertia, implemented inside `Work.astro`.
 
 The gallery sorts `src/data/gallery.ts` by creation date, newest first, and maps entries to lazy-loaded images. Size values are `square`, `wide`, `tall`, and `large`; absent size defaults to `square`. Hover or keyboard focus expands a tile and reveals metadata; larger tiles also show alt text in their caption. `galleryEdges.ts` adjusts expansion origins at the gallery edges. There is no upload, lightbox route, or gallery database.
 
