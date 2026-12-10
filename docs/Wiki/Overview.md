@@ -6,9 +6,9 @@ The website presents projects, creative work, interests, artwork, profile links,
 
 | Area | Current implementation |
 | --- | --- |
-| Index | Procedural dark grass-field `/` entrance with semantic About Me, Fox Space, and Support links and preference controls |
+| Index | Procedural dark grass-field `/` entrance with semantic About Me, Foxtrot, and Support links and preference controls |
 | Portfolio | Static `/about` assembled from existing components and TypeScript data |
-| Community | Foxtrot is a private community on hosted Stoat; the legacy `/fs` placeholder remains, with no hosted-service integration implemented |
+| Community | `/foxtrot` is a public mathematical CRT landing page with an external Stoat invitation; `/fs` redirects permanently |
 | Profile links | Static `/links` page with grouped, sorted external links |
 | Contact | Dialog with read-only fields and an email-copy action; no message delivery API |
 | Fiat support | Server-created Stripe Checkout sessions and signed webhook persistence |

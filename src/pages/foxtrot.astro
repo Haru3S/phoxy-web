@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageNav from '../components/navigation/PageNav.astro';
+import { torusPoint, project4 } from '../scripts/foxtrot/scenes';
+import '../styles/foxtrot.css';
+
+// Genuine static projection for no-JS/WebGL fallback, generated at build time.
+const fallback = Array.from({ length: 28 }, (_, ring) => {
+  const points = Array.from({ length: 145 }, (_, step) => {
+    const [x, y] = project4(torusPoint(step / 144 * Math.PI * 2, ring / 28 * Math.PI * 2), 0.4);
+    return `${step ? 'L' : 'M'}${(600 + x * 155).toFixed(2)},${(400 + y * 155).toFixed(2)}`;
+  });
+  return points.join(' ');
+});
+---
+<Layout title="Foxtrot — Phoxy Fox" description="Foxtrot. A community within Phoxel, hosted on Stoat.">
+  <main class="foxtrot-page" data-foxtrot aria-labelledby="foxtrot-title">
+    <div class="foxtrot-field" data-foxtrot-field aria-hidden="true">
+      <svg class="foxtrot-fallback" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+        {fallback.map(d => <path d={d} />)}
+      </svg>
+    </div>
+    <section class="foxtrot-content" data-foxtrot-content>
+      <header>
+        <p class="foxtrot-label">VISUAL EYE CANDY</p>
+        <h1 id="foxtrot-title">Foxtrot</h1>
+        <p class="foxtrot-description">A community within Phoxel.</p>
+      </header>
+      <PageNav
+        first={{ label: 'Join', href: 'https://stt.gg/6J7PEagD', icon: 'arrow-up-right' }}
+        second={{ label: 'Home', href: '/', icon: 'house' }}
+      />
+    </section>
+    <aside class="foxtrot-controls" aria-label="Animation preferences">
+      <button type="button" data-foxtrot-pause aria-label="Pause animation" title="Pause animation" aria-pressed="false" hidden>
+        <i class="ph ph-pause" aria-hidden="true"></i>
+      </button>
+    </aside>
+  </main>
+</Layout>
+<script>
+  import '../scripts/foxtrot';
+</script>

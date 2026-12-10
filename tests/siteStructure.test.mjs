@@ -27,14 +27,20 @@ const supportNavigation = [
   { href: '/', label: 'Home', icon: 'house' },
 ];
 
-test('index atmosphere preserves semantic links and FS stays static', async () => {
+test('index links to Foxtrot and its accessible community entrance remains independent of rendering', async () => {
   const index = await built('/');
   assert.deepEqual(anchors(index), [
-    { href: '/about', label: 'About Me' }, { href: '/fs', label: 'Fox Space' }, { href: '/support', label: 'Support' },
+    { href: '/about', label: 'About Me' }, { href: '/foxtrot', label: 'Foxtrot' }, { href: '/support', label: 'Support' },
   ]);
-  const fs = await built('/fs');
-  assert.match(fs, /Under development/);
-  assert.deepEqual(anchors(fs), [{ href: '/', label: 'Home' }]);
+  const foxtrot = await built('/foxtrot');
+  assert.match(foxtrot, /VISUAL EYE CANDY/);
+  assert.deepEqual(anchors(foxtrot), [{ href: 'https://stt.gg/6J7PEagD', label: 'Join' }, { href: '/', label: 'Home' }]);
+  assert.match(foxtrot, /A community within Phoxel/);
+  assert.match(foxtrot, /data-foxtrot-pause/);
+  assert.match(foxtrot, /foxtrot-fallback/);
+  assert.doesNotMatch(foxtrot, /Guidelines|PHOXY \/ FOX \/ FT|<form/);
+  const config = JSON.parse(await source('.vercel/output/config.json'));
+  assert(config.routes.some(r => r.src?.includes('fs') && r.status === 301 && r.headers?.Location === '/foxtrot'));
   assert.match(index, /Phoxy \/ Fox/);
   assert.doesNotMatch(index, /<h1[^>]*>Phoxy Fox<\/h1>/);
   assert.match(index, /data-physics-toggle/);
@@ -47,8 +53,8 @@ test('index atmosphere preserves semantic links and FS stays static', async () =
     assert.match(index, new RegExp(`<label for="${id}"`));
     assert.match(index, new RegExp(`<input id="${id}"[^>]*type="range"[^>]*min="0"[^>]*max="100"[^>]*step="1"`));
   }
-  for (const html of [fs]) {
-    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ''), /<canvas|<form|class="[^"]*(?:load-enter|visual-enter)|data-textmode|<audio/i);
+  for (const html of [foxtrot]) {
+    assert.doesNotMatch(html.replace(/<!--[\s\S]*?-->/g, ''), /<form|<audio/i);
     assert.match(html, /<h1\b/);
   }
   const css = await source('src/styles/indexAtmosphere.css');
@@ -80,11 +86,13 @@ test('portfolio retains content and unique section anchors at its new route', as
 test('all approved routes and internal anchor destinations resolve over local HTTP', { skip: !process.env.SITE_TEST_URL }, async () => {
   const base = process.env.SITE_TEST_URL;
   const pages = new Map();
-  for (const route of ['/', '/about', '/fs', '/links', '/support']) {
+  for (const route of ['/', '/about', '/foxtrot', '/links', '/support']) {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200, route);
     pages.set(route, await response.text());
   }
+  const legacy = await fetch(new URL('/fs', base), { redirect: 'manual' });
+  assert.equal(legacy.status, 301); assert.equal(legacy.headers.get('location'), '/foxtrot');
   for (const [route, html] of pages) {
     for (const { href } of anchors(html)) {
       const target = new URL(href, new URL(route, base));

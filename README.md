@@ -39,11 +39,12 @@ This website gives me control over its appearance and experience, with support o
 
 Fox Space's Discourse development is retired. Its final implementation and history are
 preserved on `feature/fox-space` and must not be merged into production. Foxtrot replaces
-it as a private community on hosted Stoat; no Stoat fork, self-hosting or Foxtrot
-implementation is planned in this repository maintenance. Active website work continues
-on `main`, including the homepage grassland and looping wind. The legacy `/fs` placeholder
-remains until a separately requested website update. Ignored local reports and runtime
-data do not transfer through Git.
+it as a community on hosted Stoat. The public `/foxtrot` entrance presents live
+mathematical ASCII scenes through amber CRT optics, with accessible Join and Home
+links. `/fs` permanently redirects to `/foxtrot`. No Stoat fork or community backend
+is maintained here. Active website work continues on `main`, including the homepage
+grassland and looping wind. Ignored local reports and runtime data do not transfer
+through Git. See [Foxtrot rendering](docs/foxtrot.md) for architecture and qualification.
 
 ## 📖 Documentation
 

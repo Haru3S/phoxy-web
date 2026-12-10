@@ -1,0 +1,61 @@
+.foxtrot-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(2rem, 8vh, 6rem) clamp(1.5rem, 9vw, 10rem) 6rem;
+  background: #000;
+  color: var(--color-fg);
+}
+.foxtrot-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #000; }
+.foxtrot-field canvas, .foxtrot-fallback { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.foxtrot-field canvas { opacity: 0; }
+.foxtrot-field[data-ready] canvas { opacity: 1; }
+.foxtrot-fallback { fill: none; stroke: #ffb000; stroke-width: 0.8; opacity: 0.25; filter: drop-shadow(0 0 6px #ffb000); }
+.foxtrot-field[data-ready] .foxtrot-fallback { visibility: hidden; }
+.foxtrot-content {
+  width: min(100%, 35rem);
+  --raster-offset: 0px;
+  /* Equivalent emission for accessible DOM. The GPU diffuses the scene before
+     its raster; these smooth luminance lobes modulate DOM light, not a black overlay. */
+  mask-image: linear-gradient(to bottom, #ffffffa0, #fff 45%, #fff 55%, #ffffffa0);
+  mask-size: 100% 3px;
+  mask-repeat: repeat;
+  mask-position: 0 var(--raster-offset);
+  text-shadow: 0 0 2px #ffffffa6, 0 0 12px #ffffff61, 0 0 38px #ffffff33;
+}
+.foxtrot-label {
+  margin: 0 0 1.5rem;
+  color: #fff;
+  font: 400 0.75rem/1.5 'Adwaita Mono', monospace;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 3px #ffffffb3, 0 0 14px #ffffff80, 0 0 38px #ffffff40;
+}
+.foxtrot-content h1 {
+  margin: 0;
+  font: 700 clamp(5rem, 10vw, 10rem)/0.88 'Space Grotesk Variable', sans-serif;
+  letter-spacing: -0.06em;
+}
+.foxtrot-description { margin: 2rem 0 clamp(3rem, 7vh, 5rem); font: 400 1.05rem/1.8 'Inter Variable', sans-serif; }
+.foxtrot-page .foxtrot-content .page-nav { position: static; background: transparent; }
+.foxtrot-page .page-nav { border-color: #ffffffb3; box-shadow: 0 -1px 8px -4px #ffffff80; }
+.foxtrot-page .page-nav a { padding-inline: 0.15em; }
+.foxtrot-page .page-nav a + a { border-color: #ffffffb3; }
+.foxtrot-page .page-nav a:hover, .foxtrot-page .page-nav a:focus-visible { background: #ffffff0a; }
+.foxtrot-page :focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.foxtrot-controls { position: fixed; right: clamp(1rem, 3vw, 3rem); bottom: 1rem; }
+.foxtrot-controls button { width: 44px; height: 44px; padding: 0; border: 0; background: #0009; color: #ddd; font-size: 1.5rem; cursor: pointer; text-shadow: 0 0 10px #ffffff80; }
+.foxtrot-controls button:hover { color: #fff; }
+.foxtrot-controls button:disabled { color: #888; cursor: default; }
+.foxtrot-controls [hidden] { display: none; }
+@media (max-width: 600px) {
+  .foxtrot-page { align-items: flex-end; padding: 30svh 1.5rem 5.5rem; }
+  .foxtrot-content { width: 100%; }
+  .foxtrot-content h1 { font-size: clamp(4.5rem, 21vw, 7rem); }
+  .foxtrot-description { margin-top: 1.5rem; margin-bottom: 2.5rem; font-size: 1rem; }
+}
+@media (forced-colors: active) {
+  .foxtrot-field { display: none; }
+  .foxtrot-content { mask-image: none; text-shadow: none; }
+}

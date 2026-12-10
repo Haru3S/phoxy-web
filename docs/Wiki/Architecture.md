@@ -5,7 +5,7 @@ Astro combines build-time portfolio pages with routes that opt into request-time
 ```mermaid
 flowchart TD
     Content[Versioned TypeScript data and public assets] --> Build[Astro build]
-    Build --> Static[Index, portfolio, legacy community placeholder, links, 404, visitor badge]
+    Build --> Static[Index, portfolio, Foxtrot, links, 404, visitor badge]
     Visitor[Browser] --> Static
     Visitor --> Support[Support page rendered per request]
     Support --> Ledger[(Neon support_contributions)]
@@ -23,7 +23,7 @@ flowchart TD
     Transaction --> Ledger
 ```
 
-The `/` index and `/fs` placeholder are prerendered Astro pages sharing typography and UI audio through Layout. `/about` retains the portfolio components. There is no community backend in this production checkout. Fox Space's Discourse implementation is retired and preserved only on `feature/fox-space`; Foxtrot uses hosted Stoat, without a repository fork or self-hosted infrastructure. See [Pages and routing](Pages-and-Routing).
+The `/` index and `/foxtrot` entrance are prerendered Astro pages sharing typography and UI audio through Layout. `/fs` permanently redirects to `/foxtrot`. `/about` retains the portfolio components. There is no community backend in this production checkout. Fox Space's Discourse implementation is retired and preserved only on `feature/fox-space`; Foxtrot links to hosted Stoat, without a repository fork or self-hosted infrastructure. See [Pages and routing](Pages-and-Routing).
 
 ## Rendering and frontend
 

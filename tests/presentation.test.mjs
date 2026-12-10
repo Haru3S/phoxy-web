@@ -63,7 +63,7 @@ test('gallery integration reserves dimensions, preserves lazy source, and settin
  const gallery=await readFile('src/components/gallery/GalleryItem.astro','utf8'),component=await readFile('src/components/ui/SkeletonImage.astro','utf8'),layout=await readFile('src/layouts/Layout.astro','utf8'),css=await readFile('src/styles/indexAtmosphere.css','utf8'),controller=await readFile('src/scripts/indexAtmosphere.ts','utf8');
  assert.match(gallery,/imageMetadata/);assert.match(gallery,/<SkeletonImage/);assert.match(gallery,/width={dimensions.width}/);assert.match(gallery,/loading="lazy"/);assert.match(component,/aspect-ratio/);assert.match(component,/width=\{width\}/);assert.match(component,/prefers-reduced-motion/);
  assert.match(layout,/DOMContentLoaded/);assert.doesNotMatch(layout,/ClientRouter/);assert.doesNotMatch(css,/data-physics-toggle[^\n]*::after/);assert.doesNotMatch(controller,/ph-speaker-\$|ph-speaker-slash/);
- for(const route of ['about','fs','links','support'])assert.doesNotMatch(await readFile(`src/pages/${route}.astro`,'utf8'),/data-audio-panel|data-interface-volume/);
+ for(const route of ['about','foxtrot','links','support'])assert.doesNotMatch(await readFile(`src/pages/${route}.astro`,'utf8'),/data-audio-panel|data-interface-volume/);
 });
 
 test('lazy offscreen placeholders animate only after intersection and disconnect on completion',async()=>{

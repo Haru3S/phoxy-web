@@ -12,13 +12,14 @@ The following table separates runtime services from outbound links and bundled a
 | NOWPayments | Server calls currencies/payment APIs with API key; provider POSTs signed IPNs; handler fetches payment state | Disabled without explicit configuration; no automatic payment-creation retry |
 | Steam | TF2 panel opens a configured trade-offer URL in a new tab | No Steam OAuth, API call, trade monitoring, valuation, or automatic ledger entry |
 | Shields.io | README embeds a badge consuming `/api/visitors` | README display depends on external badge rendering and generated endpoint output |
+| Hosted Stoat | `/foxtrot` Join anchor opens `https://stt.gg/6J7PEagD` | External community; no invitation API, authentication, or backend integration |
 | Profile/project sites | Versioned data renders outbound links | Not application APIs; no data sync or authentication integration |
 
 ## Local visual dependencies
 
 Fontsource fonts, Phosphor styles/icons, `textmode.js`, and `qrcode-generator` are npm dependencies bundled by the application. QR generation does not upload addresses to an external QR service. Artwork, portraits, animation, sound cues, voice lines, and music are served from `public/`.
 
-The offline contact dialog does not integrate an email-delivery service. Copying its address prepares a visitor to use their own email application. No forum integration exists in this baseline.
+The offline contact dialog does not integrate an email-delivery service. Copying its address prepares a visitor to use their own email application. Foxtrot uses only an outbound Stoat invitation link.
 
 ## Boundaries to preserve
 
