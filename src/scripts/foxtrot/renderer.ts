@@ -2,7 +2,7 @@ import { textmode, type TextmodeTexture } from 'textmode.js';
 import { createMathematics } from './mathematics';
 import { createOptics } from './optics';
 import { installConversion } from './conversion';
-import { SceneCycle, renderBudget } from './scenes';
+import { SceneCycle, renderBudget, trajectory } from './scenes';
 
 export async function createRenderer(host: HTMLElement, content: HTMLElement, initialScene = 0, initialElapsed = 0) {
   const source = document.createElement('canvas'), display = document.createElement('canvas');
@@ -50,6 +50,10 @@ export async function createRenderer(host: HTMLElement, content: HTMLElement, in
     frames++; totalDispatchMs += performance.now() - start;
     host.dataset.scene = cycle.current.id; host.dataset.family = cycle.current.family;
     host.dataset.elapsed = cycle.elapsed.toFixed(2); host.dataset.blend = cycle.blend.toFixed(3);
+    host.dataset.span = String(trajectory(cycle.current, cycle.elapsed).span);
+    host.dataset.startSpan = String(cycle.current.span);
+    host.dataset.zoomVelocity = String(Math.abs(Math.log(cycle.current.endSpan / cycle.current.span)) / cycle.current.duration);
+    host.dataset.phase = String(cycle.current.phase);
     host.dataset.frames = String(frames);
     if (frames % 24 === 0) host.dataset.dispatchMs = (totalDispatchMs / frames).toFixed(2);
     sampleElapsed += dt;

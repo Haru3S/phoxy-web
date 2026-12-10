@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageNav from '../components/navigation/PageNav.astro';
+import FractalFactory from '../components/FractalFactory.astro';
 import { torusPoint, project4 } from '../scripts/foxtrot/scenes';
 import '../styles/foxtrot.css';
 
@@ -22,22 +23,27 @@ const fallback = Array.from({ length: 28 }, (_, ring) => {
     </div>
     <section class="foxtrot-content" data-foxtrot-content>
       <header>
-        <p class="foxtrot-label">MATHEMATICAL EYE CANDY</p>
+        <p class="foxtrot-label">A FRACTAL EXPERIENCE</p>
         <h1 id="foxtrot-title">Foxtrot</h1>
-        <p class="foxtrot-description">Phoxy Fox's/Phoxel Community hosted on Stoat.</p>
+        <p class="foxtrot-description">Phoxy's community, hosted on Stoat!</p>
       </header>
       <PageNav
         first={{ label: 'Join', href: 'https://stt.gg/6J7PEagD', icon: 'arrow-up-right' }}
         second={{ label: 'Home', href: '/', icon: 'house' }}
       />
     </section>
-    <aside class="foxtrot-controls" aria-label="Animation preferences">
+    <FractalFactory />
+    <aside class="foxtrot-controls" aria-label="Audiovisual controls">
       <button type="button" data-foxtrot-pause aria-label="Pause animation" title="Pause animation" aria-pressed="false" hidden>
         <i class="ph ph-pause" aria-hidden="true"></i>
+      </button>
+      <button type="button" data-factory-toggle aria-label="Fractal Factory audio controls" title="Fractal Factory audio controls" aria-controls="fractal-factory" aria-expanded="false">
+        <i class="ph ph-waveform" aria-hidden="true"></i>
       </button>
     </aside>
   </main>
 </Layout>
 <script>
   import '../scripts/foxtrot';
+  import '../scripts/fractal-factory/panel';
 </script>

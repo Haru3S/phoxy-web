@@ -1,0 +1,39 @@
+---
+import { controls } from '../scripts/fractal-factory/material';
+import '../styles/fractal-factory.css';
+const sections = [...new Set(controls.map(c => c[5]))];
+---
+<section id="fractal-factory" class="factory" data-factory-panel aria-labelledby="factory-title" hidden>
+  <span class="factory-fastener factory-fastener-tl" aria-hidden="true"></span>
+  <span class="factory-fastener factory-fastener-tr" aria-hidden="true"></span>
+  <span class="factory-fastener factory-fastener-bl" aria-hidden="true"></span>
+  <span class="factory-fastener factory-fastener-br" aria-hidden="true"></span>
+  <header class="factory-heading">
+    <div><h2 id="factory-title">FRACTAL FACTORY</h2><p>GENERATIVE AUDIO ENGINE</p></div>
+    <button type="button" data-factory-close aria-label="Close audio panel">×</button>
+  </header>
+  <div class="factory-display" role="status" aria-live="off" data-factory-display>EMERGENT SIGNALS / AUDIO OFF</div>
+  <p class="factory-help" id="factory-help">Drag vertically or use arrow keys. Shift for fine control. Double-click to reset.</p>
+  <div class="factory-banks">
+    {sections.map(section => <fieldset><legend>{section}</legend><div class="factory-knobs">
+      {controls.filter(c => c[5] === section).map(([key,label,value,min,max]) =>
+        <label class="factory-parameter">
+          <span>{label}</span>
+          <span class="factory-dial">
+            <input type="range" min={min} max={max} step="1" value={value} data-factory-knob={key}
+              aria-label={label} aria-describedby="factory-help" style={`--position:${(value-min)/(max-min)}`} />
+          </span>
+          <output data-factory-value={key}>{value}{key === 'tempo' ? ' BPM' : '%'}</output>
+        </label>)}
+    </div></fieldset>)}
+  </div>
+  <div class="factory-switches">
+    <button type="button" data-factory-enable aria-pressed="false">Audio <span>OFF</span></button>
+    <button type="button" data-factory-freeze aria-pressed="false">Freeze evolution <span>OFF</span></button>
+    <button type="button" data-factory-bypass aria-pressed="false">Effects bypass <span>OFF</span></button>
+    <button type="button" data-factory-seed>New seed</button>
+    <button type="button" data-factory-reset>Restore defaults</button>
+  </div>
+  <p class="factory-notice" data-factory-notice role="status">Enable audio to begin. Playback never starts automatically.</p>
+  <footer>PHOXEL / EXPERIMENTAL AUDIO <span>EMERGENT SIGNALS</span></footer>
+</section>

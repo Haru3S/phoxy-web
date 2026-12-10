@@ -33,7 +33,7 @@ test('index links to Foxtrot and its accessible community entrance remains indep
     { href: '/about', label: 'About Me' }, { href: '/foxtrot', label: 'Foxtrot' }, { href: '/support', label: 'Support' },
   ]);
   const foxtrot = await built('/foxtrot');
-  assert.match(foxtrot, /VISUAL EYE CANDY/);
+  assert.match(foxtrot, /A FRACTAL EXPERIENCE/);
   assert.deepEqual(anchors(foxtrot), [{ href: 'https://stt.gg/6J7PEagD', label: 'Join' }, { href: '/', label: 'Home' }]);
   assert.match(foxtrot, /A community within Phoxel/);
   assert.match(foxtrot, /data-foxtrot-pause/);

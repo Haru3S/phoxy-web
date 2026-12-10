@@ -29,6 +29,12 @@ visibility, initialization cancellation and page lifecycle. Add a configuration 
 sampling in `mathematics.ts`; the remaining optical pipeline can stay unchanged.
 There are no new dependencies or application version changes.
 
+Fractal Factory adds an independent, opt-in generative audio engine and a closed-by-default
+processor panel beside pause. [Audio architecture and qualification](fractal-factory.md)
+describe Emergent Signals, controls, lifecycle and measurements. The visual renderer
+only exposes existing CPU trajectory metadata for sonification; its drawing pipeline
+and optical settings are unchanged. Audio enable and visual pause are independent.
+
 ## Mathematical formulations
 
 Mandelbrot and cubic Multibrot start at `z₀ = 0` and iterate `zₙ₊₁ = zₙᵈ + c`,

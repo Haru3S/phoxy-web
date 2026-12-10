@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, writeFile, rm, realpath } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { qualifyFactory } from './fractalFactory.qualification.mjs';
 
 const base = process.env.SITE_TEST_URL || 'http://127.0.0.1:4322/';
 assert(['localhost','127.0.0.1'].includes(new URL(base).hostname), 'Local qualification only');
@@ -42,7 +43,7 @@ const screenshot = async name => {
   const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
   await writeFile(path.join(output, name+'.png'), Buffer.from(r.data, 'base64')); captures.push(name+'.png');
 };
-const navigate = async (url = 'foxtrot') => { await send('Page.navigate', { url: new URL(url, base).href }); await send('Page.bringToFront'); await wait(`document.querySelector('[data-foxtrot]')`); };
+const navigate = async (url = 'foxtrot') => { const previous=await evaluate('performance.timeOrigin');await send('Page.navigate', { url: new URL(url, base).href }); await send('Page.bringToFront'); await wait(`performance.timeOrigin!==${previous}&&document.querySelector('[data-foxtrot]')`); };
 const field = `document.querySelector('[data-foxtrot-field]')`;
 const frameCount = () => evaluate(`${field}.dataset.frames`);
 try {
@@ -63,6 +64,8 @@ try {
   await send('Page.bringToFront');
   await send('Page.addScriptToEvaluateOnNewDocument',{source:`
     window.__gl=[];const original=HTMLCanvasElement.prototype.getContext;
+    window.__audioContexts=[];const NativeAudio=window.AudioContext;
+    window.AudioContext=class extends NativeAudio{constructor(...args){super(...args);window.__audioContexts.push(this);}};
     HTMLCanvasElement.prototype.getContext=function(...args){const g=original.apply(this,args);if(args[0]==='webgl2'&&g&&!__gl.includes(g))__gl.push(g);return g;};
     for(const name of ['drawArrays','texImage2D','bufferData','createTexture','createProgram','createFramebuffer','createBuffer','deleteTexture','deleteProgram','deleteFramebuffer','deleteBuffer']){
       const f=WebGL2RenderingContext.prototype[name];WebGL2RenderingContext.prototype[name]=function(...args){this.__stats??={};this.__stats[name]=(this.__stats[name]||0)+1;return f.apply(this,args);};
@@ -74,8 +77,10 @@ try {
   check(await evaluate(`document.querySelectorAll('.page-nav a')[1].getAttribute('href')==='/'`),'Home returns to entrance');
   check(await evaluate(`${field}.dataset.font==='UrsaFont'`),'Bundled UrsaFont and custom conversion initialized');
   check(await evaluate(`document.querySelectorAll('[data-foxtrot-field] canvas').length===1`),'Exactly one visible fullscreen canvas');
-  const before = await frameCount(); await delay(1500);
+  const before = await frameCount(); await wait(`Number(${field}.dataset.frames)>${Number(before)}`);
   check(Number(await frameCount())>Number(before),'Continuous animation advances');
+  await qualifyFactory({send,evaluate,wait,check,screenshot,delay,measurements});
+  if(process.env.FACTORY_ONLY!=='1') {
   await screenshot('desktop-mandelbrot');
   const timingStart=performance.now(),framesStart=Number(await frameCount());await delay(3000);
   const timingSeconds=(performance.now()-timingStart)/1000,measuredFps=(Number(await frameCount())-framesStart)/timingSeconds;
@@ -121,13 +126,23 @@ try {
     await wait(`${field}.dataset.ready==='true'`);await delay(150);await screenshot('desktop-'+name);
     measurements.push({name,...await evaluate(`({...${field}.dataset})`)});
   }
-  await evaluate(`(async()=>{__probe.dispose();window.__probe=await __renderModule.createRenderer(${field},document.querySelector('[data-foxtrot-content]'),0,50.7);__probe.motion({paused:false,reduced:false,hidden:false})})()`);
+  await evaluate(`(async()=>{
+    const factory=await import('/src/scripts/fractal-factory/panel.ts');factory.mountFactory(document.querySelector('[data-foxtrot]'));
+    document.querySelector('[data-factory-toggle]').click();
+    for(const key of ['density','glitter','clouds','echo','reverse']){const input=document.querySelector('[data-factory-knob="'+key+'"]');input.value='100';input.dispatchEvent(new Event('input',{bubbles:true}));}
+  })()`);
+  await send('Runtime.evaluate',{expression:`document.querySelector('[data-factory-enable]').click()`,userGesture:true});
+  await wait(`document.querySelector('[data-foxtrot]').dataset.factoryState==='playing'&&Number(document.querySelector('[data-foxtrot]').dataset.factorySeconds)>1`);
+  await evaluate(`(async()=>{__probe.dispose();window.__probe=await __renderModule.createRenderer(${field},document.querySelector('[data-foxtrot-content]'),0,48);__probe.motion({paused:false,reduced:false,hidden:false})})()`);
   await wait(`${field}.dataset.ready==='true'`);
   const uploads=await evaluate(`__gl.at(-3).__stats.texImage2D`);
   await wait(`${field}.dataset.family==='clifford'`);
   check(uploads===await evaluate(`__gl.at(-3).__stats.texImage2D`),'Actual scene transition reuses resident GPU resources');
+  check(await evaluate(`document.querySelector('[data-foxtrot]').dataset.factoryState==='playing'&&Number(document.querySelector('[data-foxtrot]').dataset.factoryPeak)>0`),'Dense worklet audio continues through the actual scene crossfade');
   await screenshot('transition-completed');
-  await evaluate(`__probe.dispose()`);
+  await evaluate(`__probe.dispose();window.dispatchEvent(new Event('pagehide'))`);
+  await wait(`__audioContexts.every(context=>context.state==='closed')`);
+  check(await evaluate(`__audioContexts.length>0&&__audioContexts.every(context=>context.state==='closed')`),'Page departure closes every created audio context');
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await navigate();await wait(`${field}.dataset.ready==='true'`);await evaluate('document.fonts.ready');
   check(await evaluate(`document.documentElement.scrollWidth===390`),'Mobile layout has no horizontal overflow');
@@ -144,12 +159,13 @@ try {
   await send('Emulation.setScriptExecutionDisabled',{value:true});await navigate();await delay(500);await screenshot('javascript-disabled');
   await send('Emulation.setScriptExecutionDisabled',{value:false});
   const legacy=await fetch(new URL('fs',base),{redirect:'manual'});check(legacy.status===301&&legacy.headers.get('location')==='/foxtrot','Legacy /fs permanently redirects to /foxtrot');
+  }
   // Intentional WebGL-null failure must not report uncaught errors either.
   check(errors.length===0,'No browser exceptions or console errors');
   await writeFile(path.join(output,'browser-results.json'),JSON.stringify({checks,measurements,captures,errors},null,2));
   console.log(JSON.stringify({passed:checks.length,measurements,captures},null,2));
 } catch(error){
-  try {await screenshot('failure');await writeFile(path.join(output,'browser-failure.json'),JSON.stringify({error:String(error),checks,errors,state:await evaluate(`({field:{...document.querySelector('[data-foxtrot-field]')?.dataset},contexts:window.__gl?.map(g=>({lost:g.isContextLost(),stats:g.__stats}))})`)},null,2));}catch{}
+    try {await screenshot('failure');await writeFile(path.join(output,'browser-failure.json'),JSON.stringify({error:String(error),checks,errors,state:await evaluate(`({page:{...document.querySelector('[data-foxtrot]')?.dataset},field:{...document.querySelector('[data-foxtrot-field]')?.dataset},contexts:window.__gl?.map(g=>({lost:g.isContextLost(),stats:g.__stats}))})`)},null,2));}catch{}
   throw error;
 } finally {
   if(ws?.readyState===1){try{await send('Browser.close',{},true);}catch{}ws.close();}
