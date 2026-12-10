@@ -17,6 +17,7 @@
 - [Components](Components)
 - [Design system](Design-System)
 - [Textmode and character animations](Textmode-Animations)
+- [Fractal Factory](Fractal-Factory)
 - [Features](Features)
 
 **Services and data**

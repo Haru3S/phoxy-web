@@ -82,6 +82,8 @@ Related: [Architecture](Architecture), [Components](Components), [Design system]
 
 ## Foxtrot mathematical display
 
+[Fractal Factory](Fractal-Factory) adds independent, opt-in generative music influenced by this renderer's bounded CPU state and existing contrast estimate. It preserves the visual pipeline and adds no sonification framebuffer readbacks. Its audio controls, synthesis, effects and lifecycle are documented separately.
+
 Foxtrot owns three bounded WebGL2 contexts: scalar mathematical sampling, the installed Textmode 0.18 converter, and native CRT optical passes. There are no new dependencies. Mandelbrot, cubic Multibrot and Julia scenes use smooth escape potential and curated exponential zoom. Clifford tori and Hopf fibers are parameterized on S3, transformed in four dimensions, stereographically projected and depth-tested; they are not Calabi–Yau visualizations. See [the rendering reference](https://github.com/Haru3S/phoxy-web/blob/main/docs/foxtrot.md) for equations, budgets and limitations.
 
 The display crossfades resident scenes on unequal schedules. Precision bounds and occasional 16x12 complexity sampling can end a fractal exploration early. GPU diffusion behind the HTML precedes Gaussian raster and time-based phosphor decay. Two bloom scales surround luminous glyph cores; DOM typography/rules reproduce equivalent glow and smooth raster luminance while remaining accessible HTML.

@@ -6,12 +6,15 @@ phoxy-web is Phoxy Fox's personal website and portfolio. The original audit base
 
 [Textmode and character animations](Textmode-Animations)
 
+[Fractal Factory generative audio](Fractal-Factory)
+
 | Task | Read |
 | --- | --- |
 | Understand the website | [Overview](Overview), [Features](Features) |
 | Set up a local checkout | [Getting started](Getting-Started), [Configuration](Configuration) |
 | Follow an implementation | [Architecture](Architecture), [Repository structure](Repository-Structure), [Technology stack](Technology-Stack) |
 | Update the frontend | [Pages and routing](Pages-and-Routing), [Components](Components), [Design system](Design-System) |
+| Understand Foxtrot's generative music | [Fractal Factory](Fractal-Factory) |
 | Understand payments and data | [Support payments](Support-Payments), [API reference](API-Reference), [Data management](Data-Management) |
 | Assess trust boundaries | [Authentication and authorization](Authentication-and-Authorization), [Security](Security) |
 | Maintain and operate | [Development workflow](Development-Workflow), [External integrations](External-Integrations), [Deployment](Deployment) |
