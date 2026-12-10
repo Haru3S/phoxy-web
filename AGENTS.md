@@ -21,7 +21,12 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
-## Fox Space
+## Fox Space (retired)
+
+Fox Space Discourse development was discontinued on 2026-12-09 in favor of Foxtrot,
+a private community on hosted Stoat. Preserve this branch as history; do not resume
+implementation or merge it into production. No Stoat fork or self-hosting is planned.
+The following routing applies only to explicitly requested archive/runtime maintenance.
 
 Fox Space is the native Discourse application under `fox-space/`, separate from Astro.
 For Fox Space work, use the applicable repository-local skills in `.agents/skills/`:

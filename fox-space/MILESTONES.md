@@ -1,5 +1,14 @@
 # Fox Space milestone ledger
 
+## Retirement — 2026-12-09
+
+Discourse development is discontinued in favor of **Foxtrot**, a private community
+on hosted Stoat. Preserve `feature/fox-space` and its final source/research archive;
+do not merge the implementation into production or continue 1.4.2 planning.
+The entries below describe historical acceptance and outstanding qualification,
+not future release commitments. Local runtime data, backups and ignored reports
+are retained. No Stoat fork, self-hosting or Foxtrot implementation was introduced.
+
 ## 1.4.1 — Visual Foundation
 
 Owner-authorized local finalization: **2026-12-06**, branch `feature/fox-space`.

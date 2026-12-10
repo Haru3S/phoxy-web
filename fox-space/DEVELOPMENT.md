@@ -1,5 +1,14 @@
 # Fox Space development boundaries
 
+**Retired 2026-12-09.** Fox Space's Discourse development is discontinued. Its source,
+skills and history are preserved on `feature/fox-space`; do not merge the implementation
+into `main`, restart development or advance its milestones without a new owner request.
+Foxtrot replaces it as a private community on hosted Stoat. No Stoat fork or self-hosted
+infrastructure is planned; no Foxtrot implementation is part of this retirement.
+
+The guidance below is historical. Runtime volumes, native checkout, private credentials,
+backups and ignored reports remain machine-local and are not transferred by Git.
+
 Fox Space is the native Discourse application in this repository. The Astro website is
 a separate surface. Current owner instructions define the branch, milestone, permitted
 changes and review boundary; this document does not grant deployment or migration rights.
