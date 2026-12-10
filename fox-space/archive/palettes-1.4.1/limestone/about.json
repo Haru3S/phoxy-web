@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Limestone",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Limestone": {
+      "primary": "30372A",
+      "secondary": "F4F1E7",
+      "tertiary": "52663A",
+      "quaternary": "52663A",
+      "header_background": "F4F1E7",
+      "header_primary": "30372A",
+      "highlight": "52663A",
+      "danger": "8A1420",
+      "success": "1E5023",
+      "love": "9D2057",
+      "selected": "D6D5C6",
+      "hover": "E6E3D7"
+    }
+  }
+}

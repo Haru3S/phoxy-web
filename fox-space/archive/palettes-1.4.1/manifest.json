@@ -1,0 +1,92 @@
+{
+  "version": "1.4.1",
+  "source_commit": "23d44d75b528c2a1ba369d4d13ab9eb6b1e87238",
+  "purpose": "Frozen design archive; legacy active source retained pending an approved runtime migration",
+  "files": [
+    {
+      "palette": "oled",
+      "source": "themes/oled/about.json",
+      "archive": "oled/about.json",
+      "sha256": "6abf48b29f55b2b4e55ce541a4f40a76a96743e36f02c5b25b6efc8969e0f7a2"
+    },
+    {
+      "palette": "oled",
+      "source": "themes/oled/common/common.scss",
+      "archive": "oled/common/common.scss",
+      "sha256": "d5a52e3021949a1ea67a41d8224da331ab8fbb61297ebb0d56b69f91e97eef7e"
+    },
+    {
+      "palette": "neon-dusk",
+      "source": "themes/neon-dusk/about.json",
+      "archive": "neon-dusk/about.json",
+      "sha256": "9b833fda067300d039b1bcb840a8ece2906435b9e4388353a870ed0d8d659cd8"
+    },
+    {
+      "palette": "neon-dusk",
+      "source": "themes/neon-dusk/common/common.scss",
+      "archive": "neon-dusk/common/common.scss",
+      "sha256": "9433bc236164663fed1ecb706a49f62eaeda2ddf7909c1f9e9cccaef7386cbed"
+    },
+    {
+      "palette": "volcanic",
+      "source": "themes/volcanic/about.json",
+      "archive": "volcanic/about.json",
+      "sha256": "eabc7b3048a3afa47798942967bb96313c08b297a00323fb5c45fc81268d7719"
+    },
+    {
+      "palette": "volcanic",
+      "source": "themes/volcanic/common/common.scss",
+      "archive": "volcanic/common/common.scss",
+      "sha256": "36b841781b3ec287a4a515ef52f9055fc2ae20e640cea177bace0f9254c38803"
+    },
+    {
+      "palette": "peridotite",
+      "source": "themes/peridotite/about.json",
+      "archive": "peridotite/about.json",
+      "sha256": "5fc5589db60f4aab1d42c530e2d7baf43adf525bc321a1b9ffe8c9cf778aae8e"
+    },
+    {
+      "palette": "peridotite",
+      "source": "themes/peridotite/common/common.scss",
+      "archive": "peridotite/common/common.scss",
+      "sha256": "7374eed0f75d7db6cba0d4774036ffb998a245e13ca0d8d2ed2aa9323b8427d4"
+    },
+    {
+      "palette": "obsidian",
+      "source": "themes/obsidian/about.json",
+      "archive": "obsidian/about.json",
+      "sha256": "369b27425f14273e3c87b1e828bcc616873e3ed25e3df6f88ffd280deddeebec"
+    },
+    {
+      "palette": "obsidian",
+      "source": "themes/obsidian/common/common.scss",
+      "archive": "obsidian/common/common.scss",
+      "sha256": "d2abe7f528980e1b101004a4bbaa86f93375b0ca3eb2874f68978202519dabd5"
+    },
+    {
+      "palette": "limestone",
+      "source": "themes/limestone/about.json",
+      "archive": "limestone/about.json",
+      "sha256": "d6968f6e050672ecbdc997dc91c67ece7108dbf9a4e565535e4d9d2213b9de1f"
+    },
+    {
+      "palette": "limestone",
+      "source": "themes/limestone/common/common.scss",
+      "archive": "limestone/common/common.scss",
+      "sha256": "4d085d4c0ade6b137a94c21e48fbe8be700b8ea40b07fe99214784b056c95298"
+    },
+    {
+      "palette": "terracotta",
+      "source": "themes/terracotta/about.json",
+      "archive": "terracotta/about.json",
+      "sha256": "a20137a0b9901b54cc1a14f7bcc7828cab04aee24df770c87c7f0535bfee743c"
+    },
+    {
+      "palette": "terracotta",
+      "source": "themes/terracotta/common/common.scss",
+      "archive": "terracotta/common/common.scss",
+      "sha256": "2f7a73987a61904f5e05b27563410188bf4e749ea4bfa103e15d8b1af7365e1a"
+    }
+  ],
+  "hash_normalization": "UTF-8 source bytes with CRLF normalized to LF; hashes match canonical Git blob content"
+}

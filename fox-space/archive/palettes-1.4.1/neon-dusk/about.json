@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 Neon Dusk",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "Neon Dusk": {
+      "primary": "FFF7F2",
+      "secondary": "17121F",
+      "tertiary": "FF7800",
+      "quaternary": "FF7800",
+      "header_background": "17121F",
+      "header_primary": "FFF7F2",
+      "highlight": "FF7800",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "3B2D47",
+      "hover": "282036"
+    }
+  }
+}

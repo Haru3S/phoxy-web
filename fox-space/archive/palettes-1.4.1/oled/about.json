@@ -1,0 +1,21 @@
+{
+  "name": "Fox Space \u2014 OLED",
+  "component": false,
+  "theme_version": "1.4.1",
+  "color_schemes": {
+    "OLED": {
+      "primary": "FFFFFF",
+      "secondary": "000000",
+      "tertiary": "FFFFFF",
+      "quaternary": "FFFFFF",
+      "header_background": "000000",
+      "header_primary": "FFFFFF",
+      "highlight": "FFFFFF",
+      "danger": "FF9494",
+      "success": "9EDC9A",
+      "love": "FF92C2",
+      "selected": "242424",
+      "hover": "141414"
+    }
+  }
+}

@@ -60,11 +60,27 @@ See the [qualification matrix](../.agents/skills/fox-space-qualification/referen
 
 ## Mechanism and authorization
 
-Prefer native settings/components, then styling and supported theme APIs. Add a plugin
-only for a demonstrated backend need. Discussions, navigation, search, composer, profiles
-and administration should retain native behavior. Structural customization is selective,
-especially homepage/category presentation; the [visual contract](VISUAL-FOUNDATION.md)
-remains authoritative for the established design.
+Choose mechanisms in this order:
+
+1. Native configuration.
+2. Native functionality and supported theme customization.
+3. Supported extensions and plugins.
+4. Custom engineering only for a justified gap.
+
+Fox Space is a customized Discourse community, not a replacement implementation of
+Discourse. Avoid upstream core modifications, unnecessary dependencies, duplicated
+systems and excessive maintenance obligations. Discussions, navigation, search,
+composer, profiles and administration should retain native behavior. Structural
+customization is selective, especially homepage/category presentation; the
+[visual contract](VISUAL-FOUNDATION.md) preserves the accepted foundation.
+
+The owner-approved consolidation direction targets OLED Tangerine (dark/default)
+and Sandstone (light), with one shared implementation. The
+[consolidation study](NATIVE-CONSOLIDATION.md) separates that direction from the
+still-installed nine-theme compatibility state and pending migration decisions.
+Seven other palettes have a frozen [design archive](archive/palettes-1.4.1/README.md).
+Do not silently convert member choices or change category hierarchy to match a
+presentational grouping. The earlier 1.4.1 finalization commits remain intact.
 
 For MCP community setup/configuration, retrieve `discourse_get_setup_guide` first when
 available. Verify administrator access, granted scopes and exposed tools separately.
