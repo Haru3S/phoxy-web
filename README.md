@@ -17,26 +17,26 @@
 <p align="center">
     <a href="package.json">
         <img
-            alt="Version 1.3.0"
-            src="https://img.shields.io/badge/Version-1.3.0-a6da95?style=for-the-badge&amp;labelColor=363a4f"
+            alt="Version from package.json"
+            src="https://img.shields.io/github/package-json/v/Haru3S/phoxy-web/main?style=for-the-badge&amp;label=Version&amp;labelColor=17121F&amp;color=FF7800"
         />
     </a>
     <a href="https://phoxy-web.vercel.app">
         <img
             alt="Visitors"
-            src="https://img.shields.io/endpoint?url=https%3A%2F%2Fphoxy-web.vercel.app%2Fapi%2Fvisitors&amp;style=for-the-badge&amp;labelColor=363a4f"
+            src="https://img.shields.io/endpoint?url=https%3A%2F%2Fphoxy-web.vercel.app%2Fapi%2Fvisitors&amp;style=for-the-badge&amp;labelColor=17121F&amp;color=C044FF"
         />
     </a>
-    <a href="https://github.com/Haru3S/phoxy-web/commits/main">
+    <a href="https://github.com/Haru3S/phoxy-web/deployments/Production">
         <img
             alt="Deployment status"
-            src="https://img.shields.io/github/checks-status/Haru3S/phoxy-web/main?colorA=363a4f&amp;colorB=a6da95&amp;style=for-the-badge&amp;logo=vercel&amp;logoColor=white&amp;label=Deploy"
+            src="https://img.shields.io/github/deployments/Haru3S/phoxy-web/Production?style=for-the-badge&amp;label=Deploy&amp;labelColor=17121F&amp;color=FFB800&amp;logo=vercel&amp;logoColor=FFF7F2"
         />
     </a>
     <a href="https://phoxy-web.vercel.app">
         <img
             alt="Website status"
-            src="https://img.shields.io/website?url=https%3A%2F%2Fphoxy-web.vercel.app&amp;up_message=Online&amp;down_message=Offline&amp;style=for-the-badge&amp;colorA=363a4f&amp;colorB=a6da95&amp;label=Website&amp;logo=vercel&amp;logoColor=cad3f5"
+            src="https://img.shields.io/website?url=https%3A%2F%2Fphoxy-web.vercel.app&amp;up_message=Online&amp;down_message=Offline&amp;up_color=FF6252&amp;down_color=FF327D&amp;style=for-the-badge&amp;labelColor=17121F&amp;label=Website&amp;logo=vercel&amp;logoColor=FFF7F2"
         />
     </a>
 </p>
