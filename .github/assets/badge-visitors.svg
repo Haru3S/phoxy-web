@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="184" height="28" viewBox="0 0 184 28" role="img" aria-labelledby="title">
-  <title id="title">Visitors: view count</title>
-  <path fill="#17121F" d="M0 0h84v28H0z"/>
-  <path fill="#C044FF" d="M84 0h100v28H84z"/>
-  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
-    <text x="42" y="18" fill="#FFF7F2">VISITORS</text>
-    <text x="134" y="18" fill="#17121F">VIEW COUNT</text>
-  </g>
-</svg>
