@@ -1,6 +1,8 @@
 <div align="center">
 <picture>
-  <img src="https://github.com/Haru3S/phoxy-web/blob/main/.github/assets/Center%20PHXHOUND_2.png?raw=true" height="200" />
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/phoxel-logo-gradient-on-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/phoxel-logo-gradient-on-light.svg" />
+  <img src=".github/assets/phoxel-logo-gradient-on-light.svg" alt="Phoxel logo" width="500" />
 </picture>
 </div>
 
