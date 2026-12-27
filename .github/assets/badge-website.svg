@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="28" viewBox="0 0 174 28" role="img" aria-labelledby="title">
+  <title id="title">Website: open site</title>
+  <path fill="#17121F" d="M0 0h84v28H0z"/>
+  <path fill="#FF6252" d="M84 0h90v28H84z"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+    <text x="42" y="18" fill="#FFF7F2">WEBSITE</text>
+    <text x="129" y="18" fill="#17121F">OPEN SITE</text>
+  </g>
+</svg>

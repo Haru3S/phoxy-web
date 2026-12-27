@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="28" viewBox="0 0 178 28" role="img" aria-labelledby="title">
+  <title id="title">Deploy: view status</title>
+  <path fill="#17121F" d="M0 0h72v28H0z"/>
+  <path fill="#FFB800" d="M72 0h106v28H72z"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" font-weight="700" text-anchor="middle">
+    <text x="36" y="18" fill="#FFF7F2">DEPLOY</text>
+    <text x="125" y="18" fill="#17121F">VIEW STATUS</text>
+  </g>
+</svg>
